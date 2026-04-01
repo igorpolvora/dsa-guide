@@ -1,0 +1,3725 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estruturas de Dados & Algoritmos — Guia Completo</title>
+    <style>
+      :root {
+        --bg: #0f1117;
+        --bg2: #161b27;
+        --bg3: #1e2535;
+        --border: rgba(255, 255, 255, 0.08);
+        --border2: rgba(255, 255, 255, 0.14);
+        --text: #e2e8f0;
+        --text2: #94a3b8;
+        --text3: #64748b;
+        --blue: #60a5fa;
+        --blue-bg: rgba(96, 165, 250, 0.1);
+        --teal: #2dd4bf;
+        --teal-bg: rgba(45, 212, 191, 0.1);
+        --amber: #fbbf24;
+        --amber-bg: rgba(251, 191, 36, 0.1);
+        --green: #4ade80;
+        --green-bg: rgba(74, 222, 128, 0.1);
+        --purple: #a78bfa;
+        --purple-bg: rgba(167, 139, 250, 0.1);
+        --coral: #f87171;
+        --coral-bg: rgba(248, 113, 113, 0.1);
+        --pink: #f472b6;
+        --pink-bg: rgba(244, 114, 182, 0.1);
+        --mono: "Fira Code", "Cascadia Code", "Consolas", monospace;
+        --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.7;
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* SIDEBAR */
+      nav {
+        width: 260px;
+        min-width: 260px;
+        background: var(--bg2);
+        border-right: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        padding: 0;
+        flex-shrink: 0;
+      }
+      nav::-webkit-scrollbar {
+        width: 4px;
+      }
+      nav::-webkit-scrollbar-thumb {
+        background: var(--border2);
+        border-radius: 4px;
+      }
+      .nav-header {
+        padding: 20px 16px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-header h1 {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--blue);
+      }
+      .nav-header p {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 2px;
+      }
+      .nav-group {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-group-label {
+        padding: 6px 16px 4px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text3);
+      }
+      nav a {
+        display: block;
+        padding: 5px 16px 5px 20px;
+        font-size: 13px;
+        color: var(--text2);
+        text-decoration: none;
+        border-left: 2px solid transparent;
+        transition: all 0.15s;
+      }
+      nav a:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.04);
+        border-left-color: var(--border2);
+      }
+      nav a.active {
+        color: var(--blue);
+        border-left-color: var(--blue);
+        background: var(--blue-bg);
+      }
+
+      /* MAIN */
+      main {
+        flex: 1;
+        padding: 40px 48px;
+        max-width: 960px;
+        overflow-x: hidden;
+      }
+      section {
+        margin-bottom: 64px;
+        scroll-margin-top: 24px;
+      }
+      section > h2 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      section > h2 .tag {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 4px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .sep {
+        height: 1px;
+        background: var(--border);
+        margin: 16px 0 24px;
+      }
+      h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 28px 0 10px;
+        color: var(--text);
+      }
+      h4 {
+        font-size: 14px;
+        font-weight: 600;
+        margin: 20px 0 8px;
+        color: var(--text2);
+      }
+      p {
+        margin-bottom: 12px;
+        color: var(--text2);
+      }
+      strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+      ul,
+      ol {
+        padding-left: 20px;
+        color: var(--text2);
+        margin-bottom: 12px;
+      }
+      li {
+        margin-bottom: 4px;
+      }
+
+      /* CALLOUTS */
+      .callout {
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin: 16px 0;
+        border-left: 3px solid;
+      }
+      .callout.blue {
+        background: var(--blue-bg);
+        border-color: var(--blue);
+      }
+      .callout.teal {
+        background: var(--teal-bg);
+        border-color: var(--teal);
+      }
+      .callout.amber {
+        background: var(--amber-bg);
+        border-color: var(--amber);
+      }
+      .callout.green {
+        background: var(--green-bg);
+        border-color: var(--green);
+      }
+      .callout.purple {
+        background: var(--purple-bg);
+        border-color: var(--purple);
+      }
+      .callout.coral {
+        background: var(--coral-bg);
+        border-color: var(--coral);
+      }
+      .callout p {
+        margin: 0;
+        font-size: 14px;
+      }
+      .callout strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 13px;
+        letter-spacing: 0.03em;
+      }
+
+      /* CODE */
+      code {
+        font-family: var(--mono);
+        font-size: 13px;
+        background: var(--bg3);
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: var(--teal);
+      }
+      pre {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px 20px;
+        overflow-x: auto;
+        margin: 12px 0;
+      }
+      pre code {
+        background: none;
+        padding: 0;
+        color: var(--text);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .kw {
+        color: var(--purple);
+      }
+      .cm {
+        color: var(--text3);
+        font-style: italic;
+      }
+      .st {
+        color: var(--amber);
+      }
+      .nm {
+        color: var(--blue);
+      }
+      .tp {
+        color: var(--teal);
+      }
+
+      /* TABLES */
+      .table-wrap {
+        overflow-x: auto;
+        margin: 12px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      th {
+        background: var(--bg3);
+        color: var(--text);
+        font-weight: 600;
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--border2);
+      }
+      td {
+        padding: 9px 14px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text2);
+        vertical-align: top;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tr:hover td {
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .o1 {
+        color: var(--green);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .olog {
+        color: var(--teal);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .on {
+        color: var(--blue);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .onlog {
+        color: var(--amber);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .on2 {
+        color: var(--coral);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      /* CARDS */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 12px;
+        margin: 16px 0;
+      }
+      .card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .card h4 {
+        margin: 0 0 6px;
+        font-size: 14px;
+        color: var(--text);
+      }
+      .card p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--text2);
+      }
+      .card .badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+      }
+      .badge.blue {
+        background: var(--blue-bg);
+        color: var(--blue);
+      }
+      .badge.teal {
+        background: var(--teal-bg);
+        color: var(--teal);
+      }
+      .badge.amber {
+        background: var(--amber-bg);
+        color: var(--amber);
+      }
+      .badge.green {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .badge.purple {
+        background: var(--purple-bg);
+        color: var(--purple);
+      }
+      .badge.coral {
+        background: var(--coral-bg);
+        color: var(--coral);
+      }
+
+      /* BIG O PILLS */
+      .pill {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 20px;
+      }
+      .pill.o1 {
+        background: rgba(74, 222, 128, 0.15);
+        color: var(--green);
+      }
+      .pill.olog {
+        background: rgba(45, 212, 191, 0.15);
+        color: var(--teal);
+      }
+      .pill.on {
+        background: rgba(96, 165, 250, 0.15);
+        color: var(--blue);
+      }
+      .pill.onlog {
+        background: rgba(251, 191, 36, 0.15);
+        color: var(--amber);
+      }
+      .pill.on2 {
+        background: rgba(248, 113, 113, 0.15);
+        color: var(--coral);
+      }
+
+      /* HIGHLIGHT */
+      mark {
+        background: var(--amber-bg);
+        color: var(--amber);
+        padding: 1px 4px;
+        border-radius: 3px;
+      }
+
+      /* DIVIDER */
+      hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 32px 0;
+      }
+
+      /* STEP LIST */
+      .steps {
+        counter-reset: step;
+      }
+      .steps li {
+        counter-increment: step;
+        list-style: none;
+        padding-left: 32px;
+        position: relative;
+        margin-bottom: 10px;
+      }
+      .steps li::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 1px;
+        width: 22px;
+        height: 22px;
+        background: var(--bg3);
+        border: 1px solid var(--border2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--blue);
+        line-height: 22px;
+        text-align: center;
+      }
+
+      /* TOC TOP */
+      .hero {
+        margin-bottom: 48px;
+      }
+      .hero h1 {
+        font-size: 32px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--blue), var(--teal));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1.2;
+        margin-bottom: 8px;
+      }
+      .hero p {
+        font-size: 16px;
+        color: var(--text2);
+        max-width: 600px;
+      }
+      .hero .meta {
+        margin-top: 16px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .hero .meta span {
+        font-size: 12px;
+        padding: 4px 12px;
+        border-radius: 20px;
+        border: 1px solid var(--border2);
+        color: var(--text3);
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          display: none;
+        }
+        main {
+          padding: 24px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav id="sidebar">
+      <div class="nav-header">
+        <h1>DSA Guide</h1>
+        <p>Estruturas de Dados &amp; Algoritmos</p>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Fundamentos</div>
+        <a href="#intro">Introdução</a>
+        <a href="#arrays">Arrays &amp; Vetores</a>
+        <a href="#classes">Classes, Objetos &amp; Generics</a>
+        <a href="#bigo">Complexidade &amp; BigO</a>
+        <a href="#amortized">Análise Amortizada</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Estruturas Lineares</div>
+        <a href="#listas">Listas (ArrayList / LinkedList)</a>
+        <a href="#pilhas">Pilhas (Stack)</a>
+        <a href="#filas">Filas (Queue &amp; Deque)</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Estruturas Hierárquicas</div>
+        <a href="#arvores">Árvores Binárias &amp; BST</a>
+        <a href="#avl-rb">AVL &amp; Red-Black</a>
+        <a href="#btree">B-Tree / B+Tree</a>
+        <a href="#trie">Trie &amp; Suffix</a>
+        <a href="#heaps">Heaps</a>
+        <a href="#segment">Segment Tree &amp; Fenwick</a>
+        <a href="#spatial">K-d Tree &amp; R-Tree</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Hash &amp; Probabilísticas</div>
+        <a href="#hash">HashMap &amp; HashSet</a>
+        <a href="#hashing">Hashing Avançado</a>
+        <a href="#probabilistic">Skip List, Bloom, Count-Min</a>
+        <a href="#unionfind">Union-Find (DSU)</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Grafos</div>
+        <a href="#grafos">Conceitos &amp; Representação</a>
+        <a href="#bfsdfs">BFS &amp; DFS</a>
+        <a href="#dijkstra">Dijkstra</a>
+        <a href="#bellman">Bellman-Ford &amp; Floyd-Warshall</a>
+        <a href="#mst">MST (Kruskal &amp; Prim)</a>
+        <a href="#flow">Fluxo (Ford-Fulkerson)</a>
+        <a href="#topsort">Topological Sort</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Algoritmos</div>
+        <a href="#sorting">Ordenação</a>
+        <a href="#busca">Busca</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Java &amp; JVM</div>
+        <a href="#java-api">Collections API</a>
+        <a href="#concurrent">java.util.concurrent</a>
+        <a href="#comparable">Comparable &amp; Comparator</a>
+        <a href="#streams">Streams Funcionais</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Performance</div>
+        <a href="#cache">Cache Friendliness &amp; GC</a>
+        <a href="#profiling">Profiling &amp; JMH</a>
+        <a href="#tradeoffs">Trade-offs Tempo × Espaço</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Extras</div>
+        <a href="#lru">LRU, LFU &amp; Caches</a>
+        <a href="#immutable">Estruturas Imutáveis</a>
+        <a href="#bigdata">External / Big Data</a>
+        <a href="#pratica">Prática &amp; Avaliação</a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- HERO -->
+      <div class="hero">
+        <h1>Estruturas de Dados<br />&amp; Algoritmos</h1>
+        <p>
+          Guia completo de referência — fundamentos, estruturas avançadas, APIs
+          Java, análise de complexidade e prática.
+        </p>
+        <div class="meta">
+          <span>Java Backend</span>
+          <span>Entrevistas Técnicas</span>
+          <span>Sistemas em Produção</span>
+          <span>Atualizado 2025</span>
+        </div>
+      </div>
+
+      <!-- ============================== INTRODUÇÃO ============================== -->
+      <section id="intro">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--blue-bg); color: var(--blue)"
+            >01</span
+          >
+          O que são Estruturas de Dados?
+        </h2>
+        <div class="sep"></div>
+        <p>
+          Estruturas de dados são formas de
+          <strong
+            >organizar, armazenar e manipular dados de maneira eficiente</strong
+          >. A escolha certa pode ser a diferença entre um algoritmo que roda em
+          milissegundos e um que trava o servidor.
+        </p>
+        <div class="callout blue">
+          <p>
+            <strong>Metáfora</strong> Pense em estruturas de dados como caixas
+            com compartimentos: gavetas (arrays), pilhas de pratos (stack), fila
+            do banco (queue), árvore genealógica (tree). Cada formato tem um
+            propósito.
+          </p>
+        </div>
+
+        <h3>Por que importam?</h3>
+        <ul>
+          <li>
+            Influenciam diretamente a <strong>performance</strong> das
+            aplicações
+          </li>
+          <li>Tornam programas mais rápidos, leves e legíveis</li>
+          <li>
+            São fundamentais para entrevistas técnicas (LeetCode, HackerRank)
+          </li>
+          <li>Base para frameworks, bancos de dados, sistemas operacionais</li>
+        </ul>
+
+        <h3>Visão geral — estruturas comuns em Java</h3>
+        <div class="card-grid">
+          <div class="card">
+            <span class="badge blue">Linear</span>
+            <h4>Array / ArrayList</h4>
+            <p>
+              Acesso O(1) por índice. Tamanho fixo (array) ou dinâmico
+              (ArrayList).
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge blue">Linear</span>
+            <h4>LinkedList</h4>
+            <p>Inserção/remoção O(1) nas pontas. Acesso O(n).</p>
+          </div>
+          <div class="card">
+            <span class="badge teal">LIFO</span>
+            <h4>Stack / Deque</h4>
+            <p>Último a entrar, primeiro a sair. Deque é stack bidirecional.</p>
+          </div>
+          <div class="card">
+            <span class="badge teal">FIFO</span>
+            <h4>Queue / PriorityQueue</h4>
+            <p>Primeiro a entrar, primeiro a sair. PQ usa heap internamente.</p>
+          </div>
+          <div class="card">
+            <span class="badge purple">Hierárquica</span>
+            <h4>Árvores (BST, AVL, RB)</h4>
+            <p>Busca O(log n). Estrutura hierárquica.</p>
+          </div>
+          <div class="card">
+            <span class="badge amber">Hash</span>
+            <h4>HashMap / HashSet</h4>
+            <p>Busca amortizada O(1). Pares chave-valor.</p>
+          </div>
+          <div class="card">
+            <span class="badge coral">Grafo</span>
+            <h4>Grafo</h4>
+            <p>Vértices e arestas. BFS, DFS, Dijkstra, MST.</p>
+          </div>
+          <div class="card">
+            <span class="badge green">Especial</span>
+            <h4>Trie, Heap, Union-Find</h4>
+            <p>Problemas específicos: texto, prioridade, componentes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== ARRAYS ============================== -->
+      <section id="arrays">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--blue-bg); color: var(--blue)"
+            >02</span
+          >
+          Arrays &amp; Vetores
+        </h2>
+        <div class="sep"></div>
+        <p>
+          Arrays são coleções de <strong>tamanho fixo</strong> que armazenam
+          elementos do mesmo tipo contiguamente na memória.
+        </p>
+
+        <div class="callout teal">
+          <p>
+            <strong>Por que arrays são rápidos?</strong> Elementos ficam em
+            posições de memória contíguas. O endereço de qualquer elemento é
+            <code>base + (índice × tamanho_do_tipo)</code> — calculado em tempo
+            constante, sem travessia.
+          </p>
+        </div>
+
+        <pre><code><span class="cm">// Declaração e inicialização</span>
+<span class="kw">int</span>[] vetor = <span class="kw">new int</span>[<span class="nm">5</span>];          <span class="cm">// {0, 0, 0, 0, 0}</span>
+<span class="kw">int</span>[] primes = {<span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">5</span>, <span class="nm">7</span>, <span class="nm">11</span>};  <span class="cm">// tamanho inferido</span>
+
+<span class="cm">// Acesso por índice — O(1)</span>
+<span class="kw">int</span> x = primes[<span class="nm">2</span>]; <span class="cm">// 5</span>
+
+<span class="cm">// Cuidado: índice fora do limite</span>
+<span class="cm">// primes[10] → ArrayIndexOutOfBoundsException</span></code></pre>
+
+        <h3>Vetor dinâmico manual — estratégia de duplicação</h3>
+        <p>
+          Quando a capacidade é atingida, cria-se um novo array com o dobro do
+          tamanho e os elementos são copiados. Isso garante inserção amortizada
+          <span class="pill on">O(1)</span>.
+        </p>
+
+        <pre><code><span class="kw">class</span> <span class="tp">VetorDinamico</span>&lt;<span class="tp">T</span>&gt; {
+    <span class="kw">private</span> <span class="tp">Object</span>[] dados;
+    <span class="kw">private int</span> tamanho = <span class="nm">0</span>;
+
+    <span class="tp">VetorDinamico</span>(<span class="kw">int</span> capacidade) { dados = <span class="kw">new</span> <span class="tp">Object</span>[capacidade]; }
+
+    <span class="kw">void</span> <span class="nm">add</span>(<span class="tp">T</span> item) {
+        <span class="kw">if</span> (tamanho == dados.length) duplicarCapacidade();
+        dados[tamanho++] = item;
+    }
+
+    <span class="kw">private void</span> <span class="nm">duplicarCapacidade</span>() {
+        dados = <span class="tp">Arrays</span>.<span class="nm">copyOf</span>(dados, dados.length * <span class="nm">2</span>);
+    }
+}</code></pre>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Operação</th>
+                <th>Array</th>
+                <th>ArrayList</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Acesso por índice</td>
+                <td class="o1">O(1)</td>
+                <td class="o1">O(1)</td>
+              </tr>
+              <tr>
+                <td>Busca linear</td>
+                <td class="on">O(n)</td>
+                <td class="on">O(n)</td>
+              </tr>
+              <tr>
+                <td>Inserção no final</td>
+                <td class="on">O(n) — fixo</td>
+                <td class="o1">O(1) amortizado</td>
+              </tr>
+              <tr>
+                <td>Inserção no meio</td>
+                <td class="on">O(n)</td>
+                <td class="on">O(n)</td>
+              </tr>
+              <tr>
+                <td>Remoção</td>
+                <td class="on">O(n)</td>
+                <td class="on">O(n)</td>
+              </tr>
+              <tr>
+                <td>Resize</td>
+                <td>Manual</td>
+                <td class="on">O(n) pontual</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================== CLASSES & GENERICS ============================== -->
+      <section id="classes">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--purple-bg); color: var(--purple)"
+            >03</span
+          >
+          Classes, Objetos &amp; Generics
+        </h2>
+        <div class="sep"></div>
+        <div class="card-grid">
+          <div class="card">
+            <h4>Classe</h4>
+            <p>
+              Molde/template. Define atributos e comportamentos. Não ocupa
+              memória até ser instanciada.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Objeto</h4>
+            <p>
+              Instância de uma classe. Cada objeto tem seu próprio estado
+              (atributos) alocado no heap.
+            </p>
+          </div>
+        </div>
+
+        <h3>Generics — tipagem segura</h3>
+        <p>
+          Generics permitem escrever código reutilizável e type-safe. O
+          compilador verifica os tipos em compile-time, eliminando
+          ClassCastException em runtime.
+        </p>
+        <pre><code><span class="cm">// Sem generics — perigoso</span>
+<span class="tp">List</span> lista = <span class="kw">new</span> <span class="tp">ArrayList</span>();
+lista.<span class="nm">add</span>(<span class="st">"texto"</span>);
+<span class="tp">Integer</span> x = (<span class="tp">Integer</span>) lista.<span class="nm">get</span>(<span class="nm">0</span>); <span class="cm">// ClassCastException!</span>
+
+<span class="cm">// Com generics — seguro</span>
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; nomes = <span class="kw">new</span> <span class="tp">ArrayList</span>&lt;&gt;();
+nomes.<span class="nm">add</span>(<span class="st">"Darvin"</span>);
+<span class="tp">String</span> nome = nomes.<span class="nm">get</span>(<span class="nm">0</span>); <span class="cm">// compilador garante</span>
+
+<span class="cm">// Bounded type — aceita T ou subtipos de Number</span>
+<span class="kw">public</span> &lt;<span class="tp">T</span> <span class="kw">extends</span> <span class="tp">Number</span>&gt; <span class="kw">double</span> <span class="nm">soma</span>(<span class="tp">List</span>&lt;<span class="tp">T</span>&gt; lista) { ... }</code></pre>
+      </section>
+
+      <!-- ============================== BIG O ============================== -->
+      <section id="bigo">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--amber-bg); color: var(--amber)"
+            >04</span
+          >
+          Complexidade &amp; Notação BigO
+        </h2>
+        <div class="sep"></div>
+        <p>
+          BigO descreve o <strong>crescimento do tempo ou espaço</strong> em
+          função do tamanho da entrada <code>n</code>. Não mede segundos
+          absolutos — mede comportamento assintótico.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Notação</th>
+                <th>Nome</th>
+                <th>Exemplo</th>
+                <th>n=1M → tempo relativo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="pill o1">O(1)</span></td>
+                <td>Constante</td>
+                <td>Acesso array por índice</td>
+                <td>1 op</td>
+              </tr>
+              <tr>
+                <td><span class="pill olog">O(log n)</span></td>
+                <td>Logarítmico</td>
+                <td>Busca binária, BST</td>
+                <td>~20 ops</td>
+              </tr>
+              <tr>
+                <td><span class="pill on">O(n)</span></td>
+                <td>Linear</td>
+                <td>Percorrer lista</td>
+                <td>1.000.000 ops</td>
+              </tr>
+              <tr>
+                <td><span class="pill onlog">O(n log n)</span></td>
+                <td>Linearítmico</td>
+                <td>Merge Sort, Heap Sort</td>
+                <td>~20.000.000 ops</td>
+              </tr>
+              <tr>
+                <td><span class="pill on2">O(n²)</span></td>
+                <td>Quadrático</td>
+                <td>Bubble Sort, loops aninhados</td>
+                <td>10¹² ops — evitar!</td>
+              </tr>
+              <tr>
+                <td><span class="pill on2">O(2ⁿ)</span></td>
+                <td>Exponencial</td>
+                <td>Subconjuntos, recursão ingênua</td>
+                <td>Inviável</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Tabela de complexidade por estrutura</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Estrutura</th>
+                <th>Acesso</th>
+                <th>Busca</th>
+                <th>Inserção</th>
+                <th>Remoção</th>
+                <th>Espaço</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Array</strong></td>
+                <td class="o1">O(1)</td>
+                <td class="on">O(n)</td>
+                <td class="on">O(n)</td>
+                <td class="on">O(n)</td>
+                <td class="on">O(n)</td>
+              </tr>
+              <tr>
+                <td><strong>ArrayList</strong></td>
+                <td class="o1">O(1)</td>
+                <td class="on">O(n)</td>
+                <td class="o1">O(1)*</td>
+                <td class="on">O(n)</td>
+                <td class="on">O(n)</td>
+              </tr>
+              <tr>
+                <td><strong>LinkedList</strong></td>
+                <td class="on">O(n)</td>
+                <td class="on">O(n)</td>
+                <td class="o1">O(1)</td>
+                <td class="o1">O(1)</td>
+                <td class="on">O(n)</td>
+              </tr>
+              <tr>
+                <td><strong>Stack / Queue</strong></td>
+                <td class="on">O(n)</td>
+                <td class="on">O(n)</td>
+                <td class="o1">O(1)</td>
+                <td class="o1">O(1)</td>
+                <td class="on">O(n)</td>
+              </tr>
+              <tr>
+                <td><strong>HashMap</strong></td>
+                <td>–</td>
+                <td class="o1">O(1)*</td>
+                <td class="o1">O(1)*</td>
+                <td class="o1">O(1)*</td>
+                <td class="on">O(n)</td>
+              </tr>
+              <tr>
+                <td><strong>TreeMap / BST</strong></td>
+                <td>–</td>
+                <td class="olog">O(log n)</td>
+                <td class="olog">O(log n)</td>
+                <td class="olog">O(log n)</td>
+                <td class="on">O(n)</td>
+              </tr>
+              <tr>
+                <td><strong>Heap</strong></td>
+                <td class="o1">O(1) top</td>
+                <td class="on">O(n)</td>
+                <td class="olog">O(log n)</td>
+                <td class="olog">O(log n)</td>
+                <td class="on">O(n)</td>
+              </tr>
+              <tr>
+                <td><strong>Trie</strong></td>
+                <td>–</td>
+                <td class="on">O(m)**</td>
+                <td class="on">O(m)**</td>
+                <td class="on">O(m)**</td>
+                <td class="on">O(ALPHABET×m×n)</td>
+              </tr>
+              <tr>
+                <td><strong>Union-Find</strong></td>
+                <td>–</td>
+                <td class="o1">O(α(n))***</td>
+                <td class="o1">O(1)</td>
+                <td>–</td>
+                <td class="on">O(n)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 12px; color: var(--text3)">
+          * amortizado / caso médio &nbsp;&nbsp; ** m = comprimento da chave
+          &nbsp;&nbsp; *** α = função inversa de Ackermann, efetivamente O(1)
+        </p>
+
+        <div class="callout amber">
+          <p>
+            <strong>Dica prática</strong> Antes de otimizar, meça! Otimização
+            prematura é a raiz de todo mal (Donald Knuth). Use profiler para
+            identificar gargalos reais antes de trocar estruturas.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== ANÁLISE AMORTIZADA ============================== -->
+      <section id="amortized">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--amber-bg); color: var(--amber)"
+            >05</span
+          >
+          Análise Amortizada
+        </h2>
+        <div class="sep"></div>
+        <p>
+          A análise amortizada distribui o custo de
+          <strong>operações caras esporádicas</strong> pelo conjunto de
+          operações baratas, dando uma visão mais realista do custo médio por
+          operação.
+        </p>
+
+        <h3>Exemplo: ArrayList resize</h3>
+        <p>
+          Inserir <code>n</code> elementos num ArrayList vazio custa
+          <span class="pill on">O(n)</span> no total — não
+          <span class="pill on2">O(n²)</span>. Por quê?
+        </p>
+        <div class="callout green">
+          <p>
+            <strong>Raciocínio</strong> A cada resize (que dobra a capacidade),
+            pagamos o custo de copiar, mas isso acontece cada vez mais
+            raramente. Para n inserções: 1 + 2 + 4 + 8 + ... + n = 2n cópias
+            totais → O(1) amortizado por inserção.
+          </p>
+        </div>
+
+        <h3>Outros exemplos de análise amortizada</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Estrutura / Operação</th>
+                <th>Custo pior caso</th>
+                <th>Custo amortizado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ArrayList.add()</td>
+                <td class="on">O(n) com resize</td>
+                <td class="o1">O(1)</td>
+              </tr>
+              <tr>
+                <td>HashMap.put() com rehash</td>
+                <td class="on">O(n)</td>
+                <td class="o1">O(1)</td>
+              </tr>
+              <tr>
+                <td>Splay Tree — acesso</td>
+                <td class="on">O(n)</td>
+                <td class="olog">O(log n)</td>
+              </tr>
+              <tr>
+                <td>Union-Find com compressão</td>
+                <td class="olog">O(log n)</td>
+                <td class="o1">O(α(n)) ≈ O(1)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================== LISTAS ============================== -->
+      <section id="listas">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--blue-bg); color: var(--blue)"
+            >06</span
+          >
+          Listas — ArrayList vs LinkedList
+        </h2>
+        <div class="sep"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>ArrayList</th>
+                <th>LinkedList</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Implementação interna</td>
+                <td>Array dinâmico</td>
+                <td>Doubly linked nodes</td>
+              </tr>
+              <tr>
+                <td>Acesso por índice</td>
+                <td class="o1">O(1)</td>
+                <td class="on">O(n)</td>
+              </tr>
+              <tr>
+                <td>Inserção no final</td>
+                <td class="o1">O(1) amort.</td>
+                <td class="o1">O(1)</td>
+              </tr>
+              <tr>
+                <td>Inserção no meio</td>
+                <td class="on">O(n)</td>
+                <td class="o1">O(1) + busca O(n)</td>
+              </tr>
+              <tr>
+                <td>Cache friendliness</td>
+                <td>Alta (memória contígua)</td>
+                <td>Baixa (ponteiros dispersos)</td>
+              </tr>
+              <tr>
+                <td>Overhead de memória</td>
+                <td>Baixo</td>
+                <td>Alto (prev/next pointers)</td>
+              </tr>
+              <tr>
+                <td>Iteração</td>
+                <td>Muito rápida</td>
+                <td>Mais lenta (pointer chasing)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout blue">
+          <p>
+            <strong>Regra prática</strong> Use ArrayList como padrão. Só troque
+            para LinkedList quando houver inserções/remoções frequentes nas
+            <em>pontas</em> e você não precisar de acesso aleatório. Na prática,
+            ArrayList costuma ser mais rápido mesmo para inserções no meio,
+            devido à cache friendliness.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== PILHAS ============================== -->
+      <section id="pilhas">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--teal-bg); color: var(--teal)"
+            >07</span
+          >
+          Pilhas (Stack)
+        </h2>
+        <div class="sep"></div>
+        <p>
+          Lógica <strong>LIFO</strong>: Last In, First Out. O último elemento
+          inserido é o primeiro a ser removido.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h4>push(e)</h4>
+            <p>Adiciona no topo. <span class="pill o1">O(1)</span></p>
+          </div>
+          <div class="card">
+            <h4>pop()</h4>
+            <p>Remove e retorna o topo. <span class="pill o1">O(1)</span></p>
+          </div>
+          <div class="card">
+            <h4>peek()</h4>
+            <p>
+              Visualiza o topo sem remover. <span class="pill o1">O(1)</span>
+            </p>
+          </div>
+          <div class="card">
+            <h4>isEmpty()</h4>
+            <p>Verifica se vazia. <span class="pill o1">O(1)</span></p>
+          </div>
+        </div>
+
+        <h3>Usos clássicos</h3>
+        <ul>
+          <li>
+            <strong>Navegação entre telas</strong> — back stack em apps móveis
+          </li>
+          <li><strong>Desfazer ações</strong> — Ctrl+Z (undo/redo)</li>
+          <li>
+            <strong>Balanceamento de parênteses</strong> — analisadores de
+            sintaxe
+          </li>
+          <li>
+            <strong>Avaliação de expressões</strong> — calculadoras, parsers
+          </li>
+          <li><strong>DFS iterativo</strong> — percurso em grafos e árvores</li>
+          <li>
+            <strong>Call stack</strong> — a JVM usa internamente para chamadas
+            de função
+          </li>
+        </ul>
+
+        <pre><code><span class="cm">// Balanceamento de parênteses</span>
+<span class="kw">boolean</span> <span class="nm">isBalanced</span>(<span class="tp">String</span> s) {
+    <span class="tp">Deque</span>&lt;<span class="tp">Character</span>&gt; stack = <span class="kw">new</span> <span class="tp">ArrayDeque</span>&lt;&gt;();
+    <span class="kw">for</span> (<span class="kw">char</span> c : s.<span class="nm">toCharArray</span>()) {
+        <span class="kw">if</span> (<span class="st">"([{"</span>.<span class="nm">indexOf</span>(c) &gt;= <span class="nm">0</span>) stack.<span class="nm">push</span>(c);
+        <span class="kw">else if</span> (<span class="st">")]}"</span>.<span class="nm">indexOf</span>(c) &gt;= <span class="nm">0</span>) {
+            <span class="kw">if</span> (stack.<span class="nm">isEmpty</span>()) <span class="kw">return false</span>;
+            stack.<span class="nm">pop</span>();
+        }
+    }
+    <span class="kw">return</span> stack.<span class="nm">isEmpty</span>();
+}</code></pre>
+
+        <div class="callout amber">
+          <p>
+            <strong>Preferir Deque a Stack</strong> A classe
+            <code>java.util.Stack</code> herda de Vector (sincronizado, legado).
+            Use <code>ArrayDeque</code> como stack moderno — mais rápido e sem
+            overhead de sincronização desnecessária.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== FILAS ============================== -->
+      <section id="filas">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--teal-bg); color: var(--teal)"
+            >08</span
+          >
+          Filas (Queue &amp; Deque)
+        </h2>
+        <div class="sep"></div>
+        <p>
+          Lógica <strong>FIFO</strong>: First In, First Out. O primeiro a entrar
+          é o primeiro a sair.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Interface / Classe</th>
+                <th>Tipo</th>
+                <th>Uso típico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Queue&lt;E&gt;</code></td>
+                <td>Interface FIFO</td>
+                <td>Processamento sequencial</td>
+              </tr>
+              <tr>
+                <td><code>LinkedList</code></td>
+                <td>Impl. Queue + Deque</td>
+                <td>Uso geral (evitar por cache miss)</td>
+              </tr>
+              <tr>
+                <td><code>ArrayDeque</code></td>
+                <td>Impl. Deque (array circular)</td>
+                <td>Stack e Queue de alta performance</td>
+              </tr>
+              <tr>
+                <td><code>PriorityQueue</code></td>
+                <td>Heap mínimo</td>
+                <td>Tarefas por prioridade, Dijkstra</td>
+              </tr>
+              <tr>
+                <td><code>BlockingQueue</code></td>
+                <td>Thread-safe</td>
+                <td>Producer-consumer patterns</td>
+              </tr>
+              <tr>
+                <td><code>ArrayBlockingQueue</code></td>
+                <td>BlockingQueue limitada</td>
+                <td>Buffer de capacidade fixa</td>
+              </tr>
+              <tr>
+                <td><code>LinkedBlockingQueue</code></td>
+                <td>BlockingQueue optionalmente limitada</td>
+                <td>Thread pools (Executors usa internamente)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Deque — dupla extremidade</h3>
+        <p>
+          Um Deque (Double-Ended Queue) permite inserção e remoção em
+          <strong>ambas as pontas</strong>. Implementa tanto Stack quanto Queue.
+        </p>
+        <pre><code><span class="tp">Deque</span>&lt;<span class="tp">Integer</span>&gt; deque = <span class="kw">new</span> <span class="tp">ArrayDeque</span>&lt;&gt;();
+deque.<span class="nm">addFirst</span>(<span class="nm">1</span>);  <span class="cm">// [1]</span>
+deque.<span class="nm">addLast</span>(<span class="nm">2</span>);   <span class="cm">// [1, 2]</span>
+deque.<span class="nm">addFirst</span>(<span class="nm">0</span>);  <span class="cm">// [0, 1, 2]</span>
+deque.<span class="nm">pollFirst</span>();  <span class="cm">// retorna 0 → [1, 2]</span>
+deque.<span class="nm">pollLast</span>();   <span class="cm">// retorna 2 → [1]</span></code></pre>
+      </section>
+
+      <!-- ============================== ÁRVORES ============================== -->
+      <section id="arvores">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--purple-bg); color: var(--purple)"
+            >09</span
+          >
+          Árvores — Conceitos &amp; BST
+        </h2>
+        <div class="sep"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Termo</th>
+                <th>Definição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Raiz (root)</strong></td>
+                <td>Nó inicial da árvore, sem pai</td>
+              </tr>
+              <tr>
+                <td><strong>Folha (leaf)</strong></td>
+                <td>Nó sem filhos</td>
+              </tr>
+              <tr>
+                <td><strong>Altura (height)</strong></td>
+                <td>Maior caminho da raiz até uma folha</td>
+              </tr>
+              <tr>
+                <td><strong>Profundidade</strong></td>
+                <td>Distância de um nó até a raiz</td>
+              </tr>
+              <tr>
+                <td><strong>Grau</strong></td>
+                <td>Número de filhos de um nó</td>
+              </tr>
+              <tr>
+                <td><strong>Subárvore</strong></td>
+                <td>Árvore formada por um nó e seus descendentes</td>
+              </tr>
+              <tr>
+                <td><strong>Árvore balanceada</strong></td>
+                <td>Altura O(log n), garantindo buscas eficientes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Binary Search Tree (BST)</h3>
+        <p>
+          Em uma BST: valores menores ficam na
+          <strong>subárvore esquerda</strong>, maiores na
+          <strong>direita</strong>. Busca, inserção e remoção são
+          <span class="pill olog">O(log n)</span> em árvores balanceadas, mas
+          <span class="pill on">O(n)</span> no pior caso (árvore degenerada).
+        </p>
+        <pre><code><span class="kw">class</span> <span class="tp">No</span>&lt;<span class="tp">T</span> <span class="kw">extends</span> <span class="tp">Comparable</span>&lt;<span class="tp">T</span>&gt;&gt; {
+    <span class="tp">T</span> valor;
+    <span class="tp">No</span>&lt;<span class="tp">T</span>&gt; esquerda, direita;
+}
+
+<span class="kw">void</span> <span class="nm">inserir</span>(<span class="tp">No</span>&lt;<span class="tp">T</span>&gt; no, <span class="tp">T</span> valor) {
+    <span class="kw">if</span> (valor.<span class="nm">compareTo</span>(no.valor) &lt; <span class="nm">0</span>)
+        <span class="cm">// vai para esquerda</span>
+    <span class="kw">else</span>
+        <span class="cm">// vai para direita</span>
+}</code></pre>
+
+        <h3>Percursos em árvore</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Percurso</th>
+                <th>Ordem</th>
+                <th>Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>In-order</strong></td>
+                <td>Esq → Raiz → Dir</td>
+                <td>Retorna BST em ordem crescente</td>
+              </tr>
+              <tr>
+                <td><strong>Pre-order</strong></td>
+                <td>Raiz → Esq → Dir</td>
+                <td>Cópia/serialização da árvore</td>
+              </tr>
+              <tr>
+                <td><strong>Post-order</strong></td>
+                <td>Esq → Dir → Raiz</td>
+                <td>Deleção da árvore, avaliação de expressões</td>
+              </tr>
+              <tr>
+                <td><strong>Level-order (BFS)</strong></td>
+                <td>Nível a nível</td>
+                <td>Impressão por nível, menor caminho</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================== AVL & RED-BLACK ============================== -->
+      <section id="avl-rb">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--purple-bg); color: var(--purple)"
+            >10</span
+          >
+          Árvores Balanceadas: AVL &amp; Red-Black
+        </h2>
+        <div class="sep"></div>
+        <p>
+          BSTs sem balanceamento podem degenerar em listas (O(n)). Árvores
+          balanceadas garantem altura O(log n).
+        </p>
+
+        <h3>AVL Tree</h3>
+        <p>
+          Mantém a propriedade: para cada nó, a diferença de altura entre
+          subárvore esquerda e direita (fator de balanceamento) é no máximo ±1.
+          Rebalanceia via rotações simples e duplas.
+        </p>
+        <div class="callout purple">
+          <p>
+            <strong>Rotações AVL</strong> Simples à direita, simples à esquerda,
+            dupla esquerda-direita, dupla direita-esquerda. O(log n) por
+            operação incluindo rebalanceamento.
+          </p>
+        </div>
+
+        <h3>Red-Black Tree</h3>
+        <p>
+          Garante altura ≤ 2 log(n+1) via regras de coloração (vermelho/preto).
+          Menos estrita que AVL — rotações menos frequentes, mas busca
+          ligeiramente mais lenta.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>AVL</th>
+                <th>Red-Black</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Balanceamento</td>
+                <td>Estrito (±1)</td>
+                <td>Relaxado (fator ≤ 2)</td>
+              </tr>
+              <tr>
+                <td>Rotações por inserção</td>
+                <td>≤ 2</td>
+                <td>≤ 2</td>
+              </tr>
+              <tr>
+                <td>Rotações por remoção</td>
+                <td>O(log n)</td>
+                <td>≤ 3</td>
+              </tr>
+              <tr>
+                <td>Busca</td>
+                <td>Ligeiramente mais rápida</td>
+                <td>Ligeiramente mais lenta</td>
+              </tr>
+              <tr>
+                <td>Inserção/Remoção</td>
+                <td>Mais lenta (mais rotações)</td>
+                <td>Mais rápida</td>
+              </tr>
+              <tr>
+                <td>Uso em Java</td>
+                <td>Não na stdlib</td>
+                <td><code>TreeMap</code>, <code>TreeSet</code></td>
+              </tr>
+              <tr>
+                <td>Quando usar</td>
+                <td>Read-heavy (lookup frequente)</td>
+                <td>Write-heavy (inserções/remoções)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout blue">
+          <p>
+            <strong>Na prática</strong> <code>TreeMap</code> e
+            <code>TreeSet</code> no Java usam Red-Black Tree internamente — você
+            já usa isso toda vez que precisa de um mapa/conjunto ordenado com
+            O(log n).
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== B-TREE ============================== -->
+      <section id="btree">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--purple-bg); color: var(--purple)"
+            >11</span
+          >
+          B-Tree &amp; B+Tree
+        </h2>
+        <div class="sep"></div>
+        <p>
+          B-Trees são árvores de busca
+          <strong>generalizadas com múltiplos filhos por nó</strong>, projetadas
+          para minimizar operações de I/O em armazenamento externo (disco).
+        </p>
+
+        <div class="callout teal">
+          <p>
+            <strong>Motivação</strong> Discos leem dados em blocos (pages). Um
+            nó de B-Tree é dimensionado para caber em um bloco de disco,
+            minimizando o número de páginas lidas. É por isso que bancos de
+            dados usam B/B+Trees em vez de Red-Black.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>B-Tree</th>
+                <th>B+Tree</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dados armazenados</td>
+                <td>Em todos os nós</td>
+                <td>Apenas nas folhas</td>
+              </tr>
+              <tr>
+                <td>Folhas ligadas</td>
+                <td>Não</td>
+                <td>Sim (linked list)</td>
+              </tr>
+              <tr>
+                <td>Range queries</td>
+                <td>Menos eficiente</td>
+                <td>Muito eficiente (percorre folhas)</td>
+              </tr>
+              <tr>
+                <td>Espaço nos nós internos</td>
+                <td>Menor (tem dados)</td>
+                <td>Maior (só chaves)</td>
+              </tr>
+              <tr>
+                <td>Uso principal</td>
+                <td>Filesystems (ext4, NTFS)</td>
+                <td>Bancos de dados (MySQL InnoDB, PostgreSQL)</td>
+              </tr>
+              <tr>
+                <td>Complexidade busca</td>
+                <td class="olog">O(log n)</td>
+                <td class="olog">O(log n)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================== TRIE ============================== -->
+      <section id="trie">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--purple-bg); color: var(--purple)"
+            >12</span
+          >
+          Trie &amp; Suffix Tree / Array
+        </h2>
+        <div class="sep"></div>
+
+        <h3>Trie (Prefix Tree)</h3>
+        <p>
+          Árvore onde cada caminho da raiz até um nó representa um prefixo.
+          Ideal para
+          <strong>autocompletar, verificação ortográfica e roteamento IP</strong
+          >.
+        </p>
+        <pre><code><span class="kw">class</span> <span class="tp">TrieNode</span> {
+    <span class="tp">TrieNode</span>[] filhos = <span class="kw">new</span> <span class="tp">TrieNode</span>[<span class="nm">26</span>]; <span class="cm">// A-Z</span>
+    <span class="kw">boolean</span> fimDePalavra;
+}
+
+<span class="cm">// Inserção: O(m) onde m = len(palavra)</span>
+<span class="kw">void</span> <span class="nm">insert</span>(<span class="tp">String</span> palavra) {
+    <span class="tp">TrieNode</span> cur = raiz;
+    <span class="kw">for</span> (<span class="kw">char</span> c : palavra.<span class="nm">toCharArray</span>()) {
+        <span class="kw">int</span> idx = c - <span class="st">'a'</span>;
+        <span class="kw">if</span> (cur.filhos[idx] == <span class="kw">null</span>)
+            cur.filhos[idx] = <span class="kw">new</span> <span class="tp">TrieNode</span>();
+        cur = cur.filhos[idx];
+    }
+    cur.fimDePalavra = <span class="kw">true</span>;
+}</code></pre>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Operação</th>
+                <th>Complexidade</th>
+                <th>Observação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Inserção</td>
+                <td class="on">O(m)</td>
+                <td>m = comprimento da string</td>
+              </tr>
+              <tr>
+                <td>Busca</td>
+                <td class="on">O(m)</td>
+                <td>Independe do número de palavras</td>
+              </tr>
+              <tr>
+                <td>Prefixo search</td>
+                <td class="on">O(m + saída)</td>
+                <td>Listar todas com prefixo dado</td>
+              </tr>
+              <tr>
+                <td>Espaço</td>
+                <td>O(ALPHABET × m × n)</td>
+                <td>Pode ser otimizado com HashMap nos filhos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Suffix Array</h3>
+        <p>
+          Array de índices das suffixes de uma string, ordenados
+          lexicograficamente. Permite busca de padrão em
+          <span class="pill olog">O(m log n)</span> e é mais eficiente em
+          memória que Suffix Tree.
+        </p>
+        <div class="callout green">
+          <p>
+            <strong>Uso prático</strong> Suffix Arrays + LCP array formam a base
+            de buscadores de texto, compressores (bzip2 usa SA internamente), e
+            análise de DNA em bioinformática.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== HEAPS ============================== -->
+      <section id="heaps">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--purple-bg); color: var(--purple)"
+            >13</span
+          >
+          Heaps
+        </h2>
+        <div class="sep"></div>
+        <p>
+          Heap é uma árvore binária <strong>completa</strong> que satisfaz a
+          propriedade de heap: em Min-Heap, cada pai é ≤ seus filhos.
+          Implementado eficientemente como array.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <span class="badge teal">Min Heap</span>
+            <h4>Menor elemento na raiz</h4>
+            <p>
+              PriorityQueue padrão do Java. Útil para Dijkstra, menor elemento
+              rápido.
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge coral">Max Heap</span>
+            <h4>Maior elemento na raiz</h4>
+            <p>
+              PriorityQueue com Comparator reverso. Útil para k maiores
+              elementos.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Operação</th>
+                <th>Complexidade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>peek() — ver topo</td>
+                <td class="o1">O(1)</td>
+              </tr>
+              <tr>
+                <td>offer(e) — inserir</td>
+                <td class="olog">O(log n)</td>
+              </tr>
+              <tr>
+                <td>poll() — remover topo</td>
+                <td class="olog">O(log n)</td>
+              </tr>
+              <tr>
+                <td>heapify — construir heap</td>
+                <td class="on">O(n)</td>
+              </tr>
+              <tr>
+                <td>busca arbitrária</td>
+                <td class="on">O(n)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre><code><span class="cm">// Min Heap (padrão)</span>
+<span class="tp">PriorityQueue</span>&lt;<span class="tp">Integer</span>&gt; minHeap = <span class="kw">new</span> <span class="tp">PriorityQueue</span>&lt;&gt;();
+
+<span class="cm">// Max Heap</span>
+<span class="tp">PriorityQueue</span>&lt;<span class="tp">Integer</span>&gt; maxHeap = <span class="kw">new</span> <span class="tp">PriorityQueue</span>&lt;&gt;(<span class="tp">Collections</span>.<span class="nm">reverseOrder</span>());
+
+<span class="cm">// K maiores elementos — usar Min Heap de tamanho k</span>
+<span class="kw">for</span> (<span class="kw">int</span> num : nums) {
+    minHeap.<span class="nm">offer</span>(num);
+    <span class="kw">if</span> (minHeap.<span class="nm">size</span>() &gt; k) minHeap.<span class="nm">poll</span>();
+}</code></pre>
+        <p>
+          Usos: filas de prioridade, Heap Sort, Dijkstra, k-ésimo maior
+          elemento, mediana em streaming.
+        </p>
+      </section>
+
+      <!-- ============================== SEGMENT TREE & FENWICK ============================== -->
+      <section id="segment">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--purple-bg); color: var(--purple)"
+            >14</span
+          >
+          Segment Tree &amp; Fenwick Tree (BIT)
+        </h2>
+        <div class="sep"></div>
+        <p>
+          Estruturas para realizar
+          <strong>consultas de intervalo</strong> (range queries) e
+          <strong>atualizações pontuais</strong> eficientemente.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>Segment Tree</th>
+                <th>Fenwick Tree (BIT)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Consulta de intervalo</td>
+                <td class="olog">O(log n)</td>
+                <td class="olog">O(log n)</td>
+              </tr>
+              <tr>
+                <td>Atualização pontual</td>
+                <td class="olog">O(log n)</td>
+                <td class="olog">O(log n)</td>
+              </tr>
+              <tr>
+                <td>Construção</td>
+                <td class="on">O(n)</td>
+                <td class="on">O(n log n)</td>
+              </tr>
+              <tr>
+                <td>Espaço</td>
+                <td>O(4n)</td>
+                <td>O(n)</td>
+              </tr>
+              <tr>
+                <td>Operações suportadas</td>
+                <td>Qualquer associativa (sum, min, max, gcd)</td>
+                <td>Principalmente soma/prefix sums</td>
+              </tr>
+              <tr>
+                <td>Complexidade de implementação</td>
+                <td>Média</td>
+                <td>Baixa</td>
+              </tr>
+              <tr>
+                <td>Lazy propagation</td>
+                <td>Sim — range updates O(log n)</td>
+                <td>Não nativamente</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout teal">
+          <p>
+            <strong>Quando usar</strong> Fenwick Tree é mais simples e eficiente
+            para problemas de prefix sum. Segment Tree é mais versátil — use
+            quando precisar de min/max em intervalos ou lazy propagation para
+            range updates.
+          </p>
+        </div>
+
+        <pre><code><span class="cm">// Fenwick Tree — prefix sum</span>
+<span class="kw">class</span> <span class="tp">BIT</span> {
+    <span class="kw">int</span>[] tree;
+    <span class="kw">int</span> n;
+    <span class="tp">BIT</span>(<span class="kw">int</span> n) { <span class="kw">this</span>.n = n; tree = <span class="kw">new int</span>[n+<span class="nm">1</span>]; }
+
+    <span class="kw">void</span> <span class="nm">update</span>(<span class="kw">int</span> i, <span class="kw">int</span> delta) {
+        <span class="kw">for</span> (; i &lt;= n; i += i & (-i)) tree[i] += delta;
+    }
+    <span class="kw">int</span> <span class="nm">query</span>(<span class="kw">int</span> i) {
+        <span class="kw">int</span> sum = <span class="nm">0</span>;
+        <span class="kw">for</span> (; i &gt; <span class="nm">0</span>; i -= i & (-i)) sum += tree[i];
+        <span class="kw">return</span> sum;
+    }
+}</code></pre>
+      </section>
+
+      <!-- ============================== SPATIAL ============================== -->
+      <section id="spatial">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--purple-bg); color: var(--purple)"
+            >15</span
+          >
+          K-d Tree &amp; R-Tree (Índices Espaciais)
+        </h2>
+        <div class="sep"></div>
+
+        <h3>K-d Tree</h3>
+        <p>
+          BST multidimensional que particiona o espaço k-dimensional. Cada nível
+          da árvore divide em uma dimensão diferente (ciclicamente).
+        </p>
+        <ul>
+          <li>
+            <strong>Nearest neighbor search:</strong> O(log n) médio para pontos
+            bem distribuídos
+          </li>
+          <li><strong>Range search:</strong> O(√n + k) em 2D</li>
+          <li>
+            <strong>Usos:</strong> machine learning (k-NN), jogos (colisão),
+            GPS, clustering
+          </li>
+        </ul>
+
+        <h3>R-Tree</h3>
+        <p>
+          Generalização para retângulos/regiões arbitrárias. Agrupa objetos
+          espaciais em bounding rectangles mínimos.
+        </p>
+        <ul>
+          <li>
+            <strong>Usos:</strong> GIS (mapas), bancos de dados espaciais
+            (PostGIS), raycasting em jogos
+          </li>
+          <li>
+            PostgreSQL usa R-Tree para índices <code>GIST</code> com geometrias
+          </li>
+        </ul>
+      </section>
+
+      <!-- ============================== HASH ============================== -->
+      <section id="hash">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--amber-bg); color: var(--amber)"
+            >16</span
+          >
+          HashMap &amp; HashSet
+        </h2>
+        <div class="sep"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Estrutura</th>
+                <th>Armazena</th>
+                <th>Aceita null?</th>
+                <th>Ordenado?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>HashMap</code></td>
+                <td>Pares chave-valor</td>
+                <td>1 key null, valores null</td>
+                <td>Não</td>
+              </tr>
+              <tr>
+                <td><code>LinkedHashMap</code></td>
+                <td>Pares chave-valor</td>
+                <td>Sim</td>
+                <td>Ordem de inserção</td>
+              </tr>
+              <tr>
+                <td><code>TreeMap</code></td>
+                <td>Pares chave-valor</td>
+                <td>Valores null; key não</td>
+                <td>Sim (natural/Comparator)</td>
+              </tr>
+              <tr>
+                <td><code>HashSet</code></td>
+                <td>Valores únicos</td>
+                <td>1 null</td>
+                <td>Não</td>
+              </tr>
+              <tr>
+                <td><code>LinkedHashSet</code></td>
+                <td>Valores únicos</td>
+                <td>Sim</td>
+                <td>Ordem de inserção</td>
+              </tr>
+              <tr>
+                <td><code>TreeSet</code></td>
+                <td>Valores únicos</td>
+                <td>Não</td>
+                <td>Sim</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Operações essenciais do HashMap</h3>
+        <pre><code><span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">Integer</span>&gt; estoque = <span class="kw">new</span> <span class="tp">HashMap</span>&lt;&gt;();
+estoque.<span class="nm">put</span>(<span class="st">"caneta"</span>, <span class="nm">50</span>);
+estoque.<span class="nm">getOrDefault</span>(<span class="st">"borracha"</span>, <span class="nm">0</span>);   <span class="cm">// seguro contra NPE</span>
+estoque.<span class="nm">computeIfAbsent</span>(<span class="st">"papel"</span>, k -> <span class="nm">100</span>);
+estoque.<span class="nm">merge</span>(<span class="st">"caneta"</span>, <span class="nm">10</span>, <span class="tp">Integer</span>::<span class="nm">sum</span>); <span class="cm">// atômico: 50 → 60</span>
+
+<span class="cm">// Frequência de palavras — padrão clássico</span>
+<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">Integer</span>&gt; freq = <span class="kw">new</span> <span class="tp">HashMap</span>&lt;&gt;();
+<span class="kw">for</span> (<span class="tp">String</span> w : palavras)
+    freq.<span class="nm">merge</span>(w, <span class="nm">1</span>, <span class="tp">Integer</span>::<span class="nm">sum</span>);</code></pre>
+      </section>
+
+      <!-- ============================== HASHING AVANÇADO ============================== -->
+      <section id="hashing">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--amber-bg); color: var(--amber)"
+            >17</span
+          >
+          Hashing Avançado
+        </h2>
+        <div class="sep"></div>
+
+        <h3>Load Factor e Rehashing</h3>
+        <p>
+          O <strong>load factor</strong> (fator de carga) determina quando o
+          HashMap é redimensionado. Padrão Java: <code>0.75</code>.
+        </p>
+        <div class="callout amber">
+          <p>
+            <strong>Load factor = n / capacidade</strong> Quando ultrapassa
+            0.75, o HashMap dobra a capacidade e rehash tudo — O(n)
+            pontualmente. Load factor baixo → menos colisões, mais memória. Load
+            factor alto → mais colisões, menos memória.
+          </p>
+        </div>
+
+        <h3>Estratégias de tratamento de colisões</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Estratégia</th>
+                <th>Descrição</th>
+                <th>Prós</th>
+                <th>Contras</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Chaining</strong></td>
+                <td>Lista ligada (ou TreeNode Java 8+) por bucket</td>
+                <td>Simples, suporta load factor > 1</td>
+                <td>Overhead de ponteiro, cache miss</td>
+              </tr>
+              <tr>
+                <td><strong>Linear Probing</strong></td>
+                <td>Sonda próximo slot disponível</td>
+                <td>Cache friendly, sem ponteiros</td>
+                <td>Clustering primário</td>
+              </tr>
+              <tr>
+                <td><strong>Quadratic Probing</strong></td>
+                <td>Incremento quadrático</td>
+                <td>Menos clustering</td>
+                <td>Não garante inserção se > 50% cheio</td>
+              </tr>
+              <tr>
+                <td><strong>Double Hashing</strong></td>
+                <td>Segundo hash como passo</td>
+                <td>Distribui melhor</td>
+                <td>Mais complexo</td>
+              </tr>
+              <tr>
+                <td><strong>Robin Hood</strong></td>
+                <td>Rouba do "rico" para o "pobre"</td>
+                <td>Variance baixa, cache ok</td>
+                <td>Complexidade de implementação</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Boas hash functions</h3>
+        <ul>
+          <li><strong>Determinismo:</strong> mesmo input → mesmo output</li>
+          <li><strong>Uniformidade:</strong> distribui bem pelo espaço</li>
+          <li>
+            <strong>Avalanche:</strong> pequena mudança no input → grande
+            mudança no hash
+          </li>
+          <li>
+            Java usa <code>Objects.hash()</code> ou
+            <code>31 * result + field</code> para combinar campos
+          </li>
+          <li>
+            Sempre sobrescreva <code>hashCode()</code> quando sobrescrever
+            <code>equals()</code>!
+          </li>
+        </ul>
+
+        <pre><code><span class="cm">// Contrato equals/hashCode — NUNCA violar</span>
+<span class="kw">@Override</span>
+<span class="kw">public boolean</span> <span class="nm">equals</span>(<span class="tp">Object</span> o) {
+    <span class="kw">if</span> (<span class="kw">this</span> == o) <span class="kw">return true</span>;
+    <span class="kw">if</span> (!(o <span class="kw">instanceof</span> <span class="tp">Produto</span> p)) <span class="kw">return false</span>;
+    <span class="kw">return</span> <span class="tp">Objects</span>.<span class="nm">equals</span>(id, p.id);
+}
+
+<span class="kw">@Override</span>
+<span class="kw">public int</span> <span class="nm">hashCode</span>() {
+    <span class="kw">return</span> <span class="tp">Objects</span>.<span class="nm">hash</span>(id); <span class="cm">// mesmos campos do equals!</span>
+}</code></pre>
+      </section>
+
+      <!-- ============================== PROBABILISTIC ============================== -->
+      <section id="probabilistic">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--amber-bg); color: var(--amber)"
+            >18</span
+          >
+          Estruturas Probabilísticas
+        </h2>
+        <div class="sep"></div>
+
+        <h3>Skip List</h3>
+        <p>
+          Lista ligada com múltiplas camadas de "atalhos". Busca, inserção e
+          remoção em <span class="pill olog">O(log n)</span> esperado, com
+          probabilidade de nível aleatório.
+        </p>
+        <div class="callout blue">
+          <p>
+            <strong>Uso real</strong> Redis usa Skip List para Sorted Sets
+            (ZADD/ZRANGEBYSCORE). LevelDB e RocksDB também. Alternativa à
+            Red-Black Tree com implementação concorrente mais simples.
+          </p>
+        </div>
+
+        <h3>Bloom Filter</h3>
+        <p>
+          Estrutura probabilística que testa se um elemento
+          <strong>possivelmente está</strong> num conjunto. Nunca tem falsos
+          negativos; pode ter falsos positivos.
+        </p>
+        <ul>
+          <li><strong>Espaço:</strong> O(m) — array de bits de tamanho m</li>
+          <li><strong>Operações:</strong> O(k) — k funções hash</li>
+          <li>
+            <strong>Usos:</strong> Google Bigtable (evitar lookups
+            desnecessários), navegadores (safe browsing), bancos de dados (skip
+            de SSTables), sistemas anti-spam
+          </li>
+        </ul>
+        <div class="callout amber">
+          <p>
+            <strong>Trade-off</strong> Falsos positivos têm taxa controlável.
+            Com m bits e n elementos, taxa ≈ (1 - e^{-kn/m})^k. Não suporta
+            remoção na versão básica (use Counting Bloom Filter).
+          </p>
+        </div>
+
+        <h3>Count-Min Sketch</h3>
+        <p>
+          Estima a frequência de elementos em streams de dados com uso de
+          memória sublinear. Usa uma matriz de contadores com múltiplas funções
+          hash.
+        </p>
+        <ul>
+          <li>
+            <strong>Uso:</strong> Top-K frequentes em streaming, detecção de
+            ataques DDoS, analytics em tempo real
+          </li>
+          <li>
+            Subestima nunca, pode superestimar (erro garantido por
+            probabilidade)
+          </li>
+        </ul>
+      </section>
+
+      <!-- ============================== UNION-FIND ============================== -->
+      <section id="unionfind">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--amber-bg); color: var(--amber)"
+            >19</span
+          >
+          Union-Find (Disjoint Set Union)
+        </h2>
+        <div class="sep"></div>
+        <p>
+          Mantém coleção de conjuntos disjuntos, suportando
+          <strong>union</strong> (unir conjuntos) e
+          <strong>find</strong> (encontrar representante).
+        </p>
+
+        <h3>Heurísticas de otimização</h3>
+        <div class="card-grid">
+          <div class="card">
+            <h4>Path Compression</h4>
+            <p>
+              No find(), aponta todos os nós visitados diretamente para a raiz.
+              Achata a árvore progressivamente.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Union by Rank</h4>
+            <p>
+              Sempre anexa a árvore menor à maior (pelo rank/altura). Mantém
+              árvores balanceadas.
+            </p>
+          </div>
+        </div>
+        <p>
+          Com ambas as otimizações, cada operação custa
+          <span class="pill o1">O(α(n))</span> — praticamente constante.
+        </p>
+
+        <pre><code><span class="kw">class</span> <span class="tp">DSU</span> {
+    <span class="kw">int</span>[] parent, rank;
+    <span class="tp">DSU</span>(<span class="kw">int</span> n) {
+        parent = <span class="kw">new int</span>[n]; rank = <span class="kw">new int</span>[n];
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">0</span>; i &lt; n; i++) parent[i] = i;
+    }
+    <span class="kw">int</span> <span class="nm">find</span>(<span class="kw">int</span> x) {
+        <span class="kw">if</span> (parent[x] != x) parent[x] = <span class="nm">find</span>(parent[x]); <span class="cm">// path compression</span>
+        <span class="kw">return</span> parent[x];
+    }
+    <span class="kw">boolean</span> <span class="nm">union</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+        <span class="kw">int</span> ra = <span class="nm">find</span>(a), rb = <span class="nm">find</span>(b);
+        <span class="kw">if</span> (ra == rb) <span class="kw">return false</span>; <span class="cm">// já no mesmo conjunto</span>
+        <span class="kw">if</span> (rank[ra] &lt; rank[rb]) { <span class="kw">int</span> t = ra; ra = rb; rb = t; }
+        parent[rb] = ra;
+        <span class="kw">if</span> (rank[ra] == rank[rb]) rank[ra]++;
+        <span class="kw">return true</span>;
+    }
+}</code></pre>
+        <p>
+          <strong>Usos:</strong> Kruskal MST, detecção de ciclos em grafos
+          não-direcionados, componentes conectados, problemas de conectividade
+          em tempo real.
+        </p>
+      </section>
+
+      <!-- ============================== GRAFOS ============================== -->
+      <section id="grafos">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--coral-bg); color: var(--coral)"
+            >20</span
+          >
+          Grafos — Conceitos &amp; Representação
+        </h2>
+        <div class="sep"></div>
+        <p>
+          Grafo <strong>G = (V, E)</strong>: V = vértices (nós), E = arestas
+          (conexões). Pode ser <strong>direcionado</strong> ou
+          <strong>não-direcionado</strong>, <strong>ponderado</strong> ou não.
+        </p>
+
+        <h3>Representações computacionais</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Representação</th>
+                <th>Espaço</th>
+                <th>Verificar aresta (u,v)</th>
+                <th>Listar vizinhos de u</th>
+                <th>Melhor para</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lista de Adjacência</strong></td>
+                <td>O(V+E)</td>
+                <td class="on">O(degree)</td>
+                <td class="on">O(degree)</td>
+                <td>Grafos esparsos (maioria dos casos)</td>
+              </tr>
+              <tr>
+                <td><strong>Matriz de Adjacência</strong></td>
+                <td>O(V²)</td>
+                <td class="o1">O(1)</td>
+                <td class="on">O(V)</td>
+                <td>Grafos densos, verificação frequente de arestas</td>
+              </tr>
+              <tr>
+                <td><strong>Edge List</strong></td>
+                <td>O(E)</td>
+                <td class="on">O(E)</td>
+                <td class="on">O(E)</td>
+                <td>Kruskal MST, listagem simples de arestas</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre><code><span class="cm">// Lista de adjacência — padrão para a maioria dos problemas</span>
+<span class="tp">Map</span>&lt;<span class="tp">Integer</span>, <span class="tp">List</span>&lt;<span class="tp">int</span>[]&gt;&gt; grafo = <span class="kw">new</span> <span class="tp">HashMap</span>&lt;&gt;();
+<span class="cm">// int[] = {vizinho, peso}</span>
+
+<span class="kw">void</span> <span class="nm">addAresta</span>(<span class="kw">int</span> u, <span class="kw">int</span> v, <span class="kw">int</span> peso) {
+    grafo.<span class="nm">computeIfAbsent</span>(u, k -> <span class="kw">new</span> <span class="tp">ArrayList</span>&lt;&gt;()).<span class="nm">add</span>(<span class="kw">new int</span>[]{v, peso});
+    grafo.<span class="nm">computeIfAbsent</span>(v, k -> <span class="kw">new</span> <span class="tp">ArrayList</span>&lt;&gt;()).<span class="nm">add</span>(<span class="kw">new int</span>[]{u, peso});
+}</code></pre>
+      </section>
+
+      <!-- ============================== BFS & DFS ============================== -->
+      <section id="bfsdfs">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--coral-bg); color: var(--coral)"
+            >21</span
+          >
+          BFS &amp; DFS
+        </h2>
+        <div class="sep"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Propriedade</th>
+                <th>BFS (Breadth-First)</th>
+                <th>DFS (Depth-First)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Estrutura</td>
+                <td>Queue</td>
+                <td>Stack (ou recursão)</td>
+              </tr>
+              <tr>
+                <td>Complexidade</td>
+                <td class="on">O(V + E)</td>
+                <td class="on">O(V + E)</td>
+              </tr>
+              <tr>
+                <td>Menor caminho (sem peso)</td>
+                <td>Sim</td>
+                <td>Não</td>
+              </tr>
+              <tr>
+                <td>Detecção de ciclos</td>
+                <td>Sim</td>
+                <td>Sim</td>
+              </tr>
+              <tr>
+                <td>Uso de memória</td>
+                <td>O(V) — pode ser alto</td>
+                <td>O(H) — H = profundidade</td>
+              </tr>
+              <tr>
+                <td>Topological Sort</td>
+                <td>Kahn's algorithm</td>
+                <td>Sim (com timestamps)</td>
+              </tr>
+              <tr>
+                <td>Conectividade</td>
+                <td>Sim</td>
+                <td>Sim</td>
+              </tr>
+              <tr>
+                <td>Bipartite check</td>
+                <td>Sim (2-coloring)</td>
+                <td>Sim</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre><code><span class="cm">// BFS — menor caminho em grafo não-ponderado</span>
+<span class="kw">int</span>[] <span class="nm">bfs</span>(<span class="kw">int</span> origem, <span class="kw">int</span> n) {
+    <span class="kw">int</span>[] dist = <span class="kw">new int</span>[n]; <span class="tp">Arrays</span>.<span class="nm">fill</span>(dist, -<span class="nm">1</span>);
+    <span class="tp">Queue</span>&lt;<span class="tp">Integer</span>&gt; q = <span class="kw">new</span> <span class="tp">LinkedList</span>&lt;&gt;();
+    dist[origem] = <span class="nm">0</span>; q.<span class="nm">offer</span>(origem);
+    <span class="kw">while</span> (!q.<span class="nm">isEmpty</span>()) {
+        <span class="kw">int</span> u = q.<span class="nm">poll</span>();
+        <span class="kw">for</span> (<span class="kw">int</span> v : grafo.<span class="nm">get</span>(u))
+            <span class="kw">if</span> (dist[v] == -<span class="nm">1</span>) { dist[v] = dist[u] + <span class="nm">1</span>; q.<span class="nm">offer</span>(v); }
+    }
+    <span class="kw">return</span> dist;
+}
+
+<span class="cm">// DFS — detecção de ciclo em grafo direcionado</span>
+<span class="kw">boolean</span> <span class="nm">dfsCiclo</span>(<span class="kw">int</span> u, <span class="kw">boolean</span>[] visitado, <span class="kw">boolean</span>[] emStack) {
+    visitado[u] = emStack[u] = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> v : grafo.<span class="nm">get</span>(u)) {
+        <span class="kw">if</span> (!visitado[v] && <span class="nm">dfsCiclo</span>(v, visitado, emStack)) <span class="kw">return true</span>;
+        <span class="kw">if</span> (emStack[v]) <span class="kw">return true</span>;
+    }
+    emStack[u] = <span class="kw">false</span>;
+    <span class="kw">return false</span>;
+}</code></pre>
+      </section>
+
+      <!-- ============================== DIJKSTRA ============================== -->
+      <section id="dijkstra">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--coral-bg); color: var(--coral)"
+            >22</span
+          >
+          Dijkstra — Caminho Mínimo
+        </h2>
+        <div class="sep"></div>
+        <p>
+          Encontra o caminho de menor custo em grafos com
+          <strong>pesos não-negativos</strong>. Complexidade:
+          <span class="pill onlog">O((V + E) log V)</span> com heap.
+        </p>
+        <pre><code><span class="kw">int</span>[] <span class="nm">dijkstra</span>(<span class="kw">int</span> src, <span class="kw">int</span> n, <span class="tp">List</span>&lt;<span class="kw">int</span>[]&gt;[] grafo) {
+    <span class="kw">int</span>[] dist = <span class="kw">new int</span>[n]; <span class="tp">Arrays</span>.<span class="nm">fill</span>(dist, <span class="tp">Integer</span>.MAX_VALUE);
+    dist[src] = <span class="nm">0</span>;
+    <span class="tp">PriorityQueue</span>&lt;<span class="kw">int</span>[]&gt; pq = <span class="kw">new</span> <span class="tp">PriorityQueue</span>&lt;&gt;((a,b) -> a[<span class="nm">0</span>]-b[<span class="nm">0</span>]);
+    pq.<span class="nm">offer</span>(<span class="kw">new int</span>[]{<span class="nm">0</span>, src});
+    <span class="kw">while</span> (!pq.<span class="nm">isEmpty</span>()) {
+        <span class="kw">int</span>[] cur = pq.<span class="nm">poll</span>();
+        <span class="kw">int</span> d = cur[<span class="nm">0</span>], u = cur[<span class="nm">1</span>];
+        <span class="kw">if</span> (d > dist[u]) <span class="kw">continue</span>; <span class="cm">// entrada desatualizada</span>
+        <span class="kw">for</span> (<span class="kw">int</span>[] edge : grafo[u]) {
+            <span class="kw">int</span> v = edge[<span class="nm">0</span>], w = edge[<span class="nm">1</span>];
+            <span class="kw">if</span> (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                pq.<span class="nm">offer</span>(<span class="kw">new int</span>[]{dist[v], v});
+            }
+        }
+    }
+    <span class="kw">return</span> dist;
+}</code></pre>
+        <div class="callout coral">
+          <p>
+            <strong>Limitação</strong> Dijkstra não funciona com pesos
+            negativos. Para isso, use Bellman-Ford.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== BELLMAN-FORD & FLOYD ============================== -->
+      <section id="bellman">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--coral-bg); color: var(--coral)"
+            >23</span
+          >
+          Bellman-Ford &amp; Floyd-Warshall
+        </h2>
+        <div class="sep"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Algoritmo</th>
+                <th>Pesos negativos</th>
+                <th>Ciclos negativos</th>
+                <th>Complexidade</th>
+                <th>Use quando</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Dijkstra</strong></td>
+                <td>Não</td>
+                <td>Não</td>
+                <td class="onlog">O((V+E) log V)</td>
+                <td>Pesos ≥ 0, um único source</td>
+              </tr>
+              <tr>
+                <td><strong>Bellman-Ford</strong></td>
+                <td>Sim</td>
+                <td>Detecta</td>
+                <td class="on2">O(V × E)</td>
+                <td>Pesos negativos, one-source</td>
+              </tr>
+              <tr>
+                <td><strong>Floyd-Warshall</strong></td>
+                <td>Sim</td>
+                <td>Detecta</td>
+                <td class="on2">O(V³)</td>
+                <td>All-pairs shortest path, V pequeno</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Bellman-Ford</h3>
+        <p>
+          Relaxa todas as arestas V-1 vezes. Uma V-ésima relaxação indica ciclo
+          negativo.
+        </p>
+        <pre><code><span class="kw">int</span>[] <span class="nm">bellmanFord</span>(<span class="kw">int</span> src, <span class="kw">int</span> n, <span class="kw">int</span>[][] arestas) {
+    <span class="kw">int</span>[] dist = <span class="kw">new int</span>[n]; <span class="tp">Arrays</span>.<span class="nm">fill</span>(dist, <span class="tp">Integer</span>.MAX_VALUE);
+    dist[src] = <span class="nm">0</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">0</span>; i < n-<span class="nm">1</span>; i++)
+        <span class="kw">for</span> (<span class="kw">int</span>[] e : arestas)
+            <span class="kw">if</span> (dist[e[<span class="nm">0</span>]] != <span class="tp">Integer</span>.MAX_VALUE && dist[e[<span class="nm">0</span>]] + e[<span class="nm">2</span>] < dist[e[<span class="nm">1</span>]])
+                dist[e[<span class="nm">1</span>]] = dist[e[<span class="nm">0</span>]] + e[<span class="nm">2</span>];
+    <span class="kw">return</span> dist;
+}</code></pre>
+      </section>
+
+      <!-- ============================== MST ============================== -->
+      <section id="mst">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--coral-bg); color: var(--coral)"
+            >24</span
+          >
+          MST — Kruskal &amp; Prim
+        </h2>
+        <div class="sep"></div>
+        <p>
+          Árvore Geradora Mínima (Minimum Spanning Tree) conecta todos os
+          vértices com o menor custo total de arestas, sem ciclos.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Algoritmo</th>
+                <th>Complexidade</th>
+                <th>Estratégia</th>
+                <th>Melhor para</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kruskal</strong></td>
+                <td class="onlog">O(E log E)</td>
+                <td>Ordena arestas, usa Union-Find para evitar ciclos</td>
+                <td>Grafos esparsos</td>
+              </tr>
+              <tr>
+                <td><strong>Prim</strong></td>
+                <td class="onlog">O((V+E) log V)</td>
+                <td>Cresce MST a partir de um vértice, min-heap</td>
+                <td>Grafos densos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout green">
+          <p>
+            <strong>Kruskal passo a passo:</strong> (1) Ordena todas as arestas
+            por peso. (2) Para cada aresta, inclui se não criar ciclo
+            (Union-Find). (3) Para quando tiver V-1 arestas.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== FLUXO ============================== -->
+      <section id="flow">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--coral-bg); color: var(--coral)"
+            >25</span
+          >
+          Fluxo Máximo — Ford-Fulkerson
+        </h2>
+        <div class="sep"></div>
+        <p>
+          Problema: dado grafo direcionado com capacidades nas arestas,
+          encontrar o <strong>fluxo máximo da fonte ao sumidouro</strong>.
+        </p>
+        <ul>
+          <li>
+            <strong>Ford-Fulkerson:</strong> busca caminhos aumentantes (DFS).
+            Pode não terminar com capacidades irracionais.
+          </li>
+          <li>
+            <strong>Edmonds-Karp:</strong> Ford-Fulkerson com BFS — garante
+            <span class="pill on2">O(VE²)</span>
+          </li>
+          <li>
+            <strong>Dinic's Algorithm:</strong> O(V²E) — prático para redes
+            densas
+          </li>
+          <li>
+            <strong>Teorema Max-Flow Min-Cut:</strong> fluxo máximo = capacidade
+            do corte mínimo
+          </li>
+        </ul>
+        <div class="callout purple">
+          <p>
+            <strong>Aplicações</strong> Roteamento de redes, bipartite matching,
+            scheduling, circulação de fluxo, assignment problem.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== TOPOLOGICAL SORT ============================== -->
+      <section id="topsort">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--coral-bg); color: var(--coral)"
+            >26</span
+          >
+          Topological Sort
+        </h2>
+        <div class="sep"></div>
+        <p>
+          Ordenação linear de vértices de um DAG (Directed Acyclic Graph) tal
+          que para toda aresta (u → v), u vem antes de v. Só possível em grafos
+          sem ciclos.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h4>Kahn's (BFS)</h4>
+            <p>
+              Usa in-degree. Processa nós com in-degree 0, reduz vizinhos.
+              O(V+E). Detecta ciclos.
+            </p>
+          </div>
+          <div class="card">
+            <h4>DFS com timestamps</h4>
+            <p>
+              DFS normal, ordena por tempo de finalização decrescente. O(V+E).
+            </p>
+          </div>
+        </div>
+
+        <p>
+          <strong>Usos:</strong> ordenar dependências de build (Maven, Gradle),
+          schedule de tarefas, compilação de currículo (pré-requisitos), análise
+          de dependências de pacotes.
+        </p>
+      </section>
+
+      <!-- ============================== SORTING ============================== -->
+      <section id="sorting">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--green-bg); color: var(--green)"
+            >27</span
+          >
+          Algoritmos de Ordenação
+        </h2>
+        <div class="sep"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Algoritmo</th>
+                <th>Melhor</th>
+                <th>Médio</th>
+                <th>Pior</th>
+                <th>Espaço</th>
+                <th>Estável?</th>
+                <th>Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bubble Sort</strong></td>
+                <td class="on">O(n)</td>
+                <td class="on2">O(n²)</td>
+                <td class="on2">O(n²)</td>
+                <td class="o1">O(1)</td>
+                <td>Sim</td>
+                <td>Educacional, listas quase-ordenadas</td>
+              </tr>
+              <tr>
+                <td><strong>Selection Sort</strong></td>
+                <td class="on2">O(n²)</td>
+                <td class="on2">O(n²)</td>
+                <td class="on2">O(n²)</td>
+                <td class="o1">O(1)</td>
+                <td>Não</td>
+                <td>Minimiza trocas</td>
+              </tr>
+              <tr>
+                <td><strong>Insertion Sort</strong></td>
+                <td class="on">O(n)</td>
+                <td class="on2">O(n²)</td>
+                <td class="on2">O(n²)</td>
+                <td class="o1">O(1)</td>
+                <td>Sim</td>
+                <td>Arrays pequenos, quase-ordenados</td>
+              </tr>
+              <tr>
+                <td><strong>Merge Sort</strong></td>
+                <td class="onlog">O(n log n)</td>
+                <td class="onlog">O(n log n)</td>
+                <td class="onlog">O(n log n)</td>
+                <td class="on">O(n)</td>
+                <td>Sim</td>
+                <td>Garantia de O(n log n), dados externos</td>
+              </tr>
+              <tr>
+                <td><strong>Quick Sort</strong></td>
+                <td class="onlog">O(n log n)</td>
+                <td class="onlog">O(n log n)</td>
+                <td class="on2">O(n²) raro</td>
+                <td class="olog">O(log n)</td>
+                <td>Não</td>
+                <td>Geral, in-place, prático</td>
+              </tr>
+              <tr>
+                <td><strong>Heap Sort</strong></td>
+                <td class="onlog">O(n log n)</td>
+                <td class="onlog">O(n log n)</td>
+                <td class="onlog">O(n log n)</td>
+                <td class="o1">O(1)</td>
+                <td>Não</td>
+                <td>Pior caso garantido, in-place</td>
+              </tr>
+              <tr>
+                <td><strong>Tim Sort</strong></td>
+                <td class="on">O(n)</td>
+                <td class="onlog">O(n log n)</td>
+                <td class="onlog">O(n log n)</td>
+                <td class="on">O(n)</td>
+                <td>Sim</td>
+                <td>Arrays.sort() do Java, dados reais</td>
+              </tr>
+              <tr>
+                <td><strong>Counting Sort</strong></td>
+                <td class="on">O(n+k)</td>
+                <td class="on">O(n+k)</td>
+                <td class="on">O(n+k)</td>
+                <td class="on">O(k)</td>
+                <td>Sim</td>
+                <td>Inteiros com range k pequeno</td>
+              </tr>
+              <tr>
+                <td><strong>Radix Sort</strong></td>
+                <td class="on">O(nk)</td>
+                <td class="on">O(nk)</td>
+                <td class="on">O(nk)</td>
+                <td class="on">O(n+k)</td>
+                <td>Sim</td>
+                <td>Inteiros, strings de comprimento fixo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout green">
+          <p>
+            <strong>Java na prática</strong> <code>Arrays.sort()</code> usa Tim
+            Sort para objetos (estável, O(n log n)) e dual-pivot quicksort para
+            primitivos (não-estável, mas muito rápido). Use
+            <code>Collections.sort()</code> para listas.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== BUSCA ============================== -->
+      <section id="busca">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--green-bg); color: var(--green)"
+            >28</span
+          >
+          Algoritmos de Busca
+        </h2>
+        <div class="sep"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Algoritmo</th>
+                <th>Complexidade</th>
+                <th>Requisito</th>
+                <th>Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Busca Linear</strong></td>
+                <td class="on">O(n)</td>
+                <td>Nenhum</td>
+                <td>Arrays pequenos, não-ordenados</td>
+              </tr>
+              <tr>
+                <td><strong>Busca Binária</strong></td>
+                <td class="olog">O(log n)</td>
+                <td>Array ordenado</td>
+                <td>Arrays grandes e ordenados</td>
+              </tr>
+              <tr>
+                <td><strong>Hash lookup</strong></td>
+                <td class="o1">O(1) médio</td>
+                <td>HashMap</td>
+                <td>Lookup por chave qualquer</td>
+              </tr>
+              <tr>
+                <td><strong>Interpolation Search</strong></td>
+                <td class="olog">O(log log n) médio</td>
+                <td>Distribuição uniforme</td>
+                <td>Dados numéricos uniformes</td>
+              </tr>
+              <tr>
+                <td><strong>Exponential Search</strong></td>
+                <td class="olog">O(log n)</td>
+                <td>Ordenado</td>
+                <td>Arrays ilimitados / unbounded</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre><code><span class="cm">// Busca Binária — template universal</span>
+<span class="kw">int</span> <span class="nm">buscaBinaria</span>(<span class="kw">int</span>[] arr, <span class="kw">int</span> target) {
+    <span class="kw">int</span> lo = <span class="nm">0</span>, hi = arr.length - <span class="nm">1</span>;
+    <span class="kw">while</span> (lo &lt;= hi) {
+        <span class="kw">int</span> mid = lo + (hi - lo) / <span class="nm">2</span>; <span class="cm">// evita overflow</span>
+        <span class="kw">if</span> (arr[mid] == target) <span class="kw">return</span> mid;
+        <span class="kw">else if</span> (arr[mid] &lt; target) lo = mid + <span class="nm">1</span>;
+        <span class="kw">else</span> hi = mid - <span class="nm">1</span>;
+    }
+    <span class="kw">return</span> -<span class="nm">1</span>;
+}
+
+<span class="cm">// Arrays.binarySearch() — retorna índice ou -(insertion point) - 1</span>
+<span class="kw">int</span> idx = <span class="tp">Arrays</span>.<span class="nm">binarySearch</span>(arr, target);</code></pre>
+      </section>
+
+      <!-- ============================== JAVA APIS ============================== -->
+      <section id="java-api">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--blue-bg); color: var(--blue)"
+            >29</span
+          >
+          Java Collections API Completa
+        </h2>
+        <div class="sep"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Interface / Classe</th>
+                <th>Implementação</th>
+                <th>Característica chave</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>NavigableMap</code></td>
+                <td><code>TreeMap</code></td>
+                <td>floorKey, ceilingKey, subMap, headMap, tailMap</td>
+              </tr>
+              <tr>
+                <td><code>SortedSet</code></td>
+                <td><code>TreeSet</code></td>
+                <td>first(), last(), headSet(), tailSet()</td>
+              </tr>
+              <tr>
+                <td><code>Deque</code></td>
+                <td><code>ArrayDeque</code></td>
+                <td>Stack + Queue eficiente em um só</td>
+              </tr>
+              <tr>
+                <td><code>CopyOnWriteArrayList</code></td>
+                <td>–</td>
+                <td>Thread-safe para read-heavy; escrita cria cópia</td>
+              </tr>
+              <tr>
+                <td><code>Collections.unmodifiableList</code></td>
+                <td>Wrapper</td>
+                <td>Vista imutável; use List.of() para imutabilidade real</td>
+              </tr>
+              <tr>
+                <td><code>List.of() / Map.of()</code></td>
+                <td>Imutável</td>
+                <td>Java 9+. UnsupportedOperationException em mutações</td>
+              </tr>
+              <tr>
+                <td><code>EnumMap / EnumSet</code></td>
+                <td>–</td>
+                <td>Extremamente eficientes para enum keys</td>
+              </tr>
+              <tr>
+                <td><code>WeakHashMap</code></td>
+                <td>–</td>
+                <td>Chaves coletadas pelo GC quando não há referência forte</td>
+              </tr>
+              <tr>
+                <td><code>IdentityHashMap</code></td>
+                <td>–</td>
+                <td>Usa == em vez de equals() para comparar chaves</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre><code><span class="cm">// NavigableMap — busca por range</span>
+<span class="tp">TreeMap</span>&lt;<span class="tp">Integer</span>, <span class="tp">String</span>&gt; tm = <span class="kw">new</span> <span class="tp">TreeMap</span>&lt;&gt;();
+tm.<span class="nm">put</span>(<span class="nm">1</span>, <span class="st">"a"</span>); tm.<span class="nm">put</span>(<span class="nm">5</span>, <span class="st">"b"</span>); tm.<span class="nm">put</span>(<span class="nm">10</span>, <span class="st">"c"</span>);
+tm.<span class="nm">floorKey</span>(<span class="nm">7</span>);   <span class="cm">// 5 — maior chave ≤ 7</span>
+tm.<span class="nm">ceilingKey</span>(<span class="nm">7</span>); <span class="cm">// 10 — menor chave ≥ 7</span>
+tm.<span class="nm">subMap</span>(<span class="nm">1</span>, <span class="nm">8</span>);  <span class="cm">// {1=a, 5=b}</span></code></pre>
+      </section>
+
+      <!-- ============================== CONCURRENT ============================== -->
+      <section id="concurrent">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--blue-bg); color: var(--blue)"
+            >30</span
+          >
+          java.util.concurrent
+        </h2>
+        <div class="sep"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Classe</th>
+                <th>Descrição</th>
+                <th>Quando usar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>ConcurrentHashMap</code></td>
+                <td>HashMap thread-safe com segmentação</td>
+                <td>Map compartilhado entre threads</td>
+              </tr>
+              <tr>
+                <td><code>ConcurrentLinkedQueue</code></td>
+                <td>Queue lock-free (CAS)</td>
+                <td>Alta contenção, filas não-bloqueantes</td>
+              </tr>
+              <tr>
+                <td><code>ArrayBlockingQueue</code></td>
+                <td>BlockingQueue com capacidade fixa</td>
+                <td>Producer-consumer com backpressure</td>
+              </tr>
+              <tr>
+                <td><code>LinkedBlockingQueue</code></td>
+                <td>BlockingQueue opcionalmente limitada</td>
+                <td>Thread pools (Executors usa por padrão)</td>
+              </tr>
+              <tr>
+                <td><code>PriorityBlockingQueue</code></td>
+                <td>PriorityQueue thread-safe</td>
+                <td>Filas de prioridade multi-thread</td>
+              </tr>
+              <tr>
+                <td><code>CopyOnWriteArrayList</code></td>
+                <td>ArrayList thread-safe via copy-on-write</td>
+                <td>Muita leitura, pouca escrita</td>
+              </tr>
+              <tr>
+                <td><code>AtomicInteger / AtomicLong</code></td>
+                <td>Operações atômicas sem lock</td>
+                <td>Contadores compartilhados</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre><code><span class="cm">// ConcurrentHashMap — evite HashMap em contexto multi-thread!</span>
+<span class="tp">ConcurrentHashMap</span>&lt;<span class="tp">String</span>, <span class="tp">Integer</span>&gt; map = <span class="kw">new</span> <span class="tp">ConcurrentHashMap</span>&lt;&gt;();
+map.<span class="nm">merge</span>(<span class="st">"chave"</span>, <span class="nm">1</span>, <span class="tp">Integer</span>::<span class="nm">sum</span>); <span class="cm">// atômico!</span>
+
+<span class="cm">// Producer-Consumer com BlockingQueue</span>
+<span class="tp">BlockingQueue</span>&lt;<span class="tp">Task</span>&gt; fila = <span class="kw">new</span> <span class="tp">ArrayBlockingQueue</span>&lt;&gt;(<span class="nm">100</span>);
+<span class="cm">// Producer</span>
+fila.<span class="nm">put</span>(task);    <span class="cm">// bloqueia se cheio</span>
+<span class="cm">// Consumer</span>
+<span class="tp">Task</span> t = fila.<span class="nm">take</span>(); <span class="cm">// bloqueia se vazio</span></code></pre>
+      </section>
+
+      <!-- ============================== COMPARABLE ============================== -->
+      <section id="comparable">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--blue-bg); color: var(--blue)"
+            >31</span
+          >
+          Comparable vs Comparator
+        </h2>
+        <div class="sep"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>Comparable</th>
+                <th>Comparator</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Interface</td>
+                <td><code>java.lang.Comparable&lt;T&gt;</code></td>
+                <td><code>java.util.Comparator&lt;T&gt;</code></td>
+              </tr>
+              <tr>
+                <td>Método</td>
+                <td><code>compareTo(T o)</code></td>
+                <td><code>compare(T o1, T o2)</code></td>
+              </tr>
+              <tr>
+                <td>Ordenação</td>
+                <td>Natural (única)</td>
+                <td>Múltiplas ordenações possíveis</td>
+              </tr>
+              <tr>
+                <td>Modifica a classe?</td>
+                <td>Sim</td>
+                <td>Não</td>
+              </tr>
+              <tr>
+                <td>Uso</td>
+                <td><code>Collections.sort(list)</code></td>
+                <td><code>list.sort(comp)</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre><code><span class="cm">// Comparable — ordem natural</span>
+<span class="kw">class</span> <span class="tp">Aluno</span> <span class="kw">implements</span> <span class="tp">Comparable</span>&lt;<span class="tp">Aluno</span>&gt; {
+    <span class="kw">int</span> nota;
+    <span class="kw">public int</span> <span class="nm">compareTo</span>(<span class="tp">Aluno</span> o) { <span class="kw">return</span> <span class="tp">Integer</span>.<span class="nm">compare</span>(<span class="kw">this</span>.nota, o.nota); }
+}
+
+<span class="cm">// Comparator — ordenações múltiplas e encadeadas</span>
+<span class="tp">Comparator</span>&lt;<span class="tp">Aluno</span>&gt; comp = <span class="tp">Comparator</span>
+    .<span class="nm">comparing</span>(<span class="tp">Aluno</span>::<span class="nm">getNota</span>).<span class="nm">reversed</span>()
+    .<span class="nm">thenComparing</span>(<span class="tp">Aluno</span>::<span class="nm">getNome</span>);
+alunos.<span class="nm">sort</span>(comp);</code></pre>
+
+        <div class="callout amber">
+          <p>
+            <strong>Contrato equals/hashCode/compareTo</strong> Se
+            a.compareTo(b) == 0, recomenda-se (mas não é obrigatório) que
+            a.equals(b) == true. TreeMap usa compareTo para ordenação — violar
+            esse contrato causa bugs sutis.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== STREAMS ============================== -->
+      <section id="streams">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--blue-bg); color: var(--blue)"
+            >32</span
+          >
+          Streams &amp; Programação Funcional
+        </h2>
+        <div class="sep"></div>
+        <pre><code><span class="cm">// Pipeline de Stream — lazy evaluation</span>
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; resultado = nomes.<span class="nm">stream</span>()
+    .<span class="nm">filter</span>(s -> s.<span class="nm">startsWith</span>(<span class="st">"A"</span>))       <span class="cm">// intermediate — lazy</span>
+    .<span class="nm">map</span>(<span class="tp">String</span>::<span class="nm">toUpperCase</span>)           <span class="cm">// intermediate — lazy</span>
+    .<span class="nm">sorted</span>()                             <span class="cm">// intermediate — lazy</span>
+    .<span class="nm">collect</span>(<span class="tp">Collectors</span>.<span class="nm">toList</span>());       <span class="cm">// terminal — executa tudo</span>
+
+<span class="cm">// Frequência com groupingBy</span>
+<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">Long</span>&gt; freq = palavras.<span class="nm">stream</span>()
+    .<span class="nm">collect</span>(<span class="tp">Collectors</span>.<span class="nm">groupingBy</span>(w -> w, <span class="tp">Collectors</span>.<span class="nm">counting</span>()));
+
+<span class="cm">// FlatMap — achata coleções aninhadas</span>
+<span class="tp">List</span>&lt;<span class="tp">Integer</span>&gt; todos = listas.<span class="nm">stream</span>()
+    .<span class="nm">flatMap</span>(<span class="tp">List</span>::<span class="nm">stream</span>)
+    .<span class="nm">distinct</span>()
+    .<span class="nm">collect</span>(<span class="tp">Collectors</span>.<span class="nm">toList</span>());</code></pre>
+      </section>
+
+      <!-- ============================== CACHE FRIENDLINESS ============================== -->
+      <section id="cache">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--pink-bg); color: var(--pink)"
+            >33</span
+          >
+          Cache Friendliness &amp; GC
+        </h2>
+        <div class="sep"></div>
+
+        <h3>Por que arrays são tão rápidos?</h3>
+        <p>
+          CPUs modernas têm hierarquia de cache (L1 ~4 ciclos, L2 ~12, L3 ~40,
+          RAM ~200+ ciclos). Arrays armazenam dados
+          <strong>contiguamente na memória</strong> → cache line carrega
+          múltiplos elementos de uma vez (spatial locality).
+        </p>
+
+        <div class="callout pink">
+          <p>
+            <strong>Cache miss</strong> LinkedList: cada nó é um objeto separado
+            no heap. Percorrer a lista causa cache miss a cada nó. Isso explica
+            por que ArrayList supera LinkedList em quase todos os benchmarks
+            reais, mesmo para inserções no meio.
+          </p>
+        </div>
+
+        <h3>Overhead de objetos em Java</h3>
+        <ul>
+          <li>
+            Cada objeto Java tem header de <strong>12-16 bytes</strong> (mark
+            word + class pointer)
+          </li>
+          <li>
+            <code>Integer</code> usa ~16 bytes; <code>int</code> usa 4 bytes —
+            4x overhead!
+          </li>
+          <li>
+            Prefira <code>int[]</code> a <code>Integer[]</code> /
+            <code>List&lt;Integer&gt;</code> para performance crítica
+          </li>
+          <li>
+            GC pausa a aplicação para coletar objetos — menos objetos = menos
+            pressão no GC
+          </li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Tamanho em memória</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>int</code></td>
+                <td>4 bytes</td>
+              </tr>
+              <tr>
+                <td><code>long</code></td>
+                <td>8 bytes</td>
+              </tr>
+              <tr>
+                <td><code>Integer</code> (objeto)</td>
+                <td>16 bytes + referência (8 bytes) = 24 bytes</td>
+              </tr>
+              <tr>
+                <td><code>Long</code> (objeto)</td>
+                <td>24 bytes + referência = 32 bytes</td>
+              </tr>
+              <tr>
+                <td>Array <code>int[1000]</code></td>
+                <td>4016 bytes</td>
+              </tr>
+              <tr>
+                <td>ArrayList&lt;Integer&gt;(1000)</td>
+                <td>~24.000 bytes (6x maior)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================== PROFILING ============================== -->
+      <section id="profiling">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--pink-bg); color: var(--pink)"
+            >34</span
+          >
+          Profiling &amp; JMH
+        </h2>
+        <div class="sep"></div>
+        <p>
+          Benchmarking em Java é tricky: JIT, warmup, e otimizações do
+          compilador distorcem resultados ingênuos. Use
+          <strong>Java Microbenchmark Harness (JMH)</strong>.
+        </p>
+
+        <pre><code><span class="cm">// Dependência Maven</span>
+<span class="cm">// org.openjdk.jmh:jmh-core:1.37</span>
+
+<span class="kw">@BenchmarkMode</span>(Mode.AverageTime)
+<span class="kw">@OutputTimeUnit</span>(TimeUnit.NANOSECONDS)
+<span class="kw">@State</span>(Scope.Benchmark)
+<span class="kw">public class</span> <span class="tp">HashMapBenchmark</span> {
+    <span class="kw">private</span> <span class="tp">Map</span>&lt;<span class="tp">Integer</span>, <span class="tp">String</span>&gt; map;
+
+    <span class="kw">@Setup</span>
+    <span class="kw">public void</span> <span class="nm">setup</span>() {
+        map = <span class="kw">new</span> <span class="tp">HashMap</span>&lt;&gt;(<span class="nm">100_000</span>);
+        <span class="tp">IntStream</span>.<span class="nm">range</span>(<span class="nm">0</span>, <span class="nm">100_000</span>).<span class="nm">forEach</span>(i -> map.<span class="nm">put</span>(i, <span class="st">"v"</span> + i));
+    }
+
+    <span class="kw">@Benchmark</span>
+    <span class="kw">public</span> <span class="tp">String</span> <span class="nm">hashMapGet</span>() { <span class="kw">return</span> map.<span class="nm">get</span>(<span class="nm">42000</span>); }
+}</code></pre>
+
+        <h3>Ferramentas de profiling</h3>
+        <div class="card-grid">
+          <div class="card">
+            <h4>VisualVM</h4>
+            <p>
+              Gratuito, bundled com JDK. CPU + memory profiling, heap dump
+              analysis.
+            </p>
+          </div>
+          <div class="card">
+            <h4>IntelliJ Profiler</h4>
+            <p>Integrado ao IDE. Flame graphs, async profiling.</p>
+          </div>
+          <div class="card">
+            <h4>async-profiler</h4>
+            <p>
+              Low-overhead, sampling-based. Suporta CPU, allocation, lock
+              profiling.
+            </p>
+          </div>
+          <div class="card">
+            <h4>JFR / JMC</h4>
+            <p>
+              Java Flight Recorder + Mission Control. Profiling em produção sem
+              overhead significativo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== TRADEOFFS ============================== -->
+      <section id="tradeoffs">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--pink-bg); color: var(--pink)"
+            >35</span
+          >
+          Trade-offs: Tempo × Espaço
+        </h2>
+        <div class="sep"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Técnica</th>
+                <th>Ganha tempo</th>
+                <th>Paga em espaço</th>
+                <th>Exemplo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Memoization / Cache</td>
+                <td>Evita recalcular</td>
+                <td>Armazena resultados</td>
+                <td>Fibonacci DP, LRU Cache</td>
+              </tr>
+              <tr>
+                <td>Índice (HashMap)</td>
+                <td>Busca O(1)</td>
+                <td>Estrutura extra</td>
+                <td>Lookup table de frequências</td>
+              </tr>
+              <tr>
+                <td>Pré-computação</td>
+                <td>Query rápida</td>
+                <td>Armazena prefix sums</td>
+                <td>Segment tree, Sparse table</td>
+              </tr>
+              <tr>
+                <td>Bloom Filter</td>
+                <td>Evita IO caro</td>
+                <td>Array de bits</td>
+                <td>Verificar se chave existe antes de ir ao disco</td>
+              </tr>
+              <tr>
+                <td>Estrutura especializada</td>
+                <td>Melhor complexidade</td>
+                <td>Mais memória/código</td>
+                <td>Trie vs HashSet para prefixos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout pink">
+          <p>
+            <strong>Regra de ouro</strong> Não otimize antes de medir. Quando
+            otimizar, documente o trade-off explicitamente no código.
+            Complexidade de manutenção também tem custo.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== LRU / LFU ============================== -->
+      <section id="lru">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--teal-bg); color: var(--teal)"
+            >36</span
+          >
+          Caches — LRU, LFU e Políticas
+        </h2>
+        <div class="sep"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Política</th>
+                <th>Evicta</th>
+                <th>Complexidade</th>
+                <th>Implementação</th>
+                <th>Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>LRU</strong> (Least Recently Used)</td>
+                <td>Usado há mais tempo</td>
+                <td class="o1">O(1)</td>
+                <td>LinkedHashMap + capacidade, ou HashMap + DLL</td>
+                <td>HTTP cache, page replacement</td>
+              </tr>
+              <tr>
+                <td><strong>LFU</strong> (Least Frequently Used)</td>
+                <td>Menos acessado</td>
+                <td class="o1">O(1)</td>
+                <td>HashMap + FrequencyBucket + DLL</td>
+                <td>CDN, databases com hot/cold data</td>
+              </tr>
+              <tr>
+                <td><strong>FIFO</strong></td>
+                <td>Entrada mais antiga</td>
+                <td class="o1">O(1)</td>
+                <td>Queue simples</td>
+                <td>Simplicidade, dados uniformes</td>
+              </tr>
+              <tr>
+                <td><strong>Clock (FIFO Approx)</strong></td>
+                <td>Aproxima LRU</td>
+                <td class="o1">O(1)</td>
+                <td>Array circular + ponteiro</td>
+                <td>OS page replacement</td>
+              </tr>
+              <tr>
+                <td><strong>ARC</strong> (Adaptive)</td>
+                <td>Adapta LRU/LFU</td>
+                <td class="o1">O(1)</td>
+                <td>4 listas</td>
+                <td>ZFS, storage systems</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre><code><span class="cm">// LRU Cache com LinkedHashMap — O(1) get/put</span>
+<span class="kw">class</span> <span class="tp">LRUCache</span>&lt;<span class="tp">K</span>, <span class="tp">V</span>&gt; <span class="kw">extends</span> <span class="tp">LinkedHashMap</span>&lt;<span class="tp">K</span>, <span class="tp">V</span>&gt; {
+    <span class="kw">private final int</span> capacidade;
+
+    <span class="tp">LRUCache</span>(<span class="kw">int</span> capacidade) {
+        <span class="kw">super</span>(capacidade, <span class="nm">0.75f</span>, <span class="kw">true</span>); <span class="cm">// true = access-order</span>
+        <span class="kw">this</span>.capacidade = capacidade;
+    }
+
+    <span class="kw">@Override</span>
+    <span class="kw">protected boolean</span> <span class="nm">removeEldestEntry</span>(<span class="tp">Map.Entry</span>&lt;<span class="tp">K</span>, <span class="tp">V</span>&gt; eldest) {
+        <span class="kw">return</span> size() > capacidade;
+    }
+}</code></pre>
+      </section>
+
+      <!-- ============================== IMMUTABLE ============================== -->
+      <section id="immutable">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--teal-bg); color: var(--teal)"
+            >37</span
+          >
+          Estruturas Imutáveis &amp; Persistentes
+        </h2>
+        <div class="sep"></div>
+        <p>
+          Estruturas imutáveis são <strong>thread-safe por natureza</strong>,
+          mais fáceis de raciocinar e permitem compartilhamento seguro de
+          referências.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <span class="badge blue">Java 9+</span>
+            <h4>List.of() / Map.of() / Set.of()</h4>
+            <p>
+              Imutabilidade verdadeira. UnsupportedOperationException em
+              qualquer mutação. Mais eficientes em memória.
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge teal">Guava</span>
+            <h4>ImmutableList, ImmutableMap</h4>
+            <p>
+              Biblioteca Google. Null-hostile, imutáveis e otimizadas. Bom para
+              APIs públicas.
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge purple">Estruturas Persistentes</span>
+            <h4>Hash Array Mapped Trie (HAMT)</h4>
+            <p>
+              Cada "mutação" cria nova versão compartilhando estrutura. Clojure,
+              Scala, e Kotlin usam internamente.
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge amber">Records</span>
+            <h4>Java 16+ Records</h4>
+            <p>
+              Value objects imutáveis nativos.
+              <code>record Ponto(int x, int y) {}</code> gera equals, hashCode,
+              toString.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout green">
+          <p>
+            <strong>Estrutura persistente ≠ imutável apenas</strong> Uma
+            estrutura persistente preserva versões anteriores após "mutação" —
+            útil para undo/redo, MVCC em bancos, programação funcional. O(log n)
+            por atualização com sharing estrutural.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== BIG DATA ============================== -->
+      <section id="bigdata">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--teal-bg); color: var(--teal)"
+            >38</span
+          >
+          External / Big Data — Dados que não Cabem em Memória
+        </h2>
+        <div class="sep"></div>
+
+        <h3>External Sorting</h3>
+        <p>
+          Para ordenar dados maiores que a RAM:
+          <strong>merge sort externo</strong>. Divide em chunks que cabem na
+          memória, ordena cada um, faz merge do resultado em disco.
+        </p>
+        <ul>
+          <li>
+            Complexidade: O(n log n) com O(B) memória (B = tamanho do buffer)
+          </li>
+          <li>Usado em bancos de dados para ORDER BY em tabelas grandes</li>
+        </ul>
+
+        <h3>Streaming e processamento incremental</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Técnica</th>
+                <th>Uso</th>
+                <th>Estrutura chave</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Reservoir Sampling</td>
+                <td>Amostra aleatória de stream desconhecido</td>
+                <td>Array de tamanho k</td>
+              </tr>
+              <tr>
+                <td>Count-Min Sketch</td>
+                <td>Frequência aproximada em streams</td>
+                <td>Matriz de contadores</td>
+              </tr>
+              <tr>
+                <td>HyperLogLog</td>
+                <td>Cardinalidade aproximada (distinct count)</td>
+                <td>Array de registradores</td>
+              </tr>
+              <tr>
+                <td>MinHash / LSH</td>
+                <td>Similaridade de documentos</td>
+                <td>Assinaturas hash</td>
+              </tr>
+              <tr>
+                <td>External B+Tree</td>
+                <td>Índice em dados em disco</td>
+                <td>B+Tree com pages em disco</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout teal">
+          <p>
+            <strong>Redis, Kafka, RocksDB</strong> São exemplos de sistemas que
+            implementam estruturas otimizadas para dados que ultrapassam a
+            memória — LSM-tree (RocksDB/Kafka), sorted sets via skip list
+            (Redis), etc.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== PRÁTICA ============================== -->
+      <section id="pratica">
+        <h2>
+          <span
+            class="tag"
+            style="background: var(--green-bg); color: var(--green)"
+            >39</span
+          >
+          Prática, Avaliação &amp; Recursos
+        </h2>
+        <div class="sep"></div>
+
+        <h3>Exercícios por dificuldade</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nível</th>
+                <th>Tópico</th>
+                <th>Exemplo de problema</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>🟢 Fácil</td>
+                <td>Array, HashMap</td>
+                <td>Two Sum, Frequência de elementos, Palíndromo</td>
+              </tr>
+              <tr>
+                <td>🟢 Fácil</td>
+                <td>Stack, Queue</td>
+                <td>Balanceamento de parênteses, Reverter string com stack</td>
+              </tr>
+              <tr>
+                <td>🟡 Médio</td>
+                <td>BST, Tree</td>
+                <td>LCA, Validar BST, Nível mínimo de folha</td>
+              </tr>
+              <tr>
+                <td>🟡 Médio</td>
+                <td>Grafos BFS/DFS</td>
+                <td>Número de ilhas, Rotting Oranges, Clone Graph</td>
+              </tr>
+              <tr>
+                <td>🟡 Médio</td>
+                <td>Heap</td>
+                <td>K maiores elementos, Median Finder, Task Scheduler</td>
+              </tr>
+              <tr>
+                <td>🟡 Médio</td>
+                <td>DP + estrutura</td>
+                <td>LRU Cache (implementar), Min Stack</td>
+              </tr>
+              <tr>
+                <td>🔴 Difícil</td>
+                <td>Grafos avançados</td>
+                <td>Alien Dictionary (Topo Sort), Word Ladder</td>
+              </tr>
+              <tr>
+                <td>🔴 Difícil</td>
+                <td>Segment Tree</td>
+                <td>Range Sum Query com updates, Count Smaller After Self</td>
+              </tr>
+              <tr>
+                <td>🔴 Difícil</td>
+                <td>Union-Find</td>
+                <td>Accounts Merge, Redundant Connection</td>
+              </tr>
+              <tr>
+                <td>🔴 Difícil</td>
+                <td>Trie</td>
+                <td>Word Search II, Design Search Autocomplete System</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Testes unitários para estruturas</h3>
+        <pre><code><span class="cm">// Testando invariantes de BST</span>
+<span class="kw">@Test</span>
+<span class="kw">void</span> <span class="nm">bstInvariant</span>() {
+    <span class="tp">BST</span>&lt;<span class="tp">Integer</span>&gt; bst = <span class="kw">new</span> <span class="tp">BST</span>&lt;&gt;();
+    <span class="tp">List</span>&lt;<span class="tp">Integer</span>&gt; vals = <span class="tp">Arrays</span>.<span class="nm">asList</span>(<span class="nm">5</span>, <span class="nm">3</span>, <span class="nm">7</span>, <span class="nm">1</span>, <span class="nm">4</span>);
+    vals.<span class="nm">forEach</span>(bst::insert);
+
+    <span class="tp">List</span>&lt;<span class="tp">Integer</span>&gt; inOrder = bst.<span class="nm">inOrder</span>();
+    <span class="tp">List</span>&lt;<span class="tp">Integer</span>&gt; sorted = vals.<span class="nm">stream</span>().<span class="nm">sorted</span>().<span class="nm">collect</span>(<span class="tp">Collectors</span>.<span class="nm">toList</span>());
+    <span class="nm">assertEquals</span>(sorted, inOrder); <span class="cm">// in-order deve ser crescente</span>
+}
+
+<span class="cm">// Property-based testing com fuzzing — jqwik</span>
+<span class="kw">@Property</span>
+<span class="kw">void</span> <span class="nm">hashSetSempre</span>(<span class="kw">@ForAll</span> <span class="tp">List</span>&lt;<span class="tp">Integer</span>&gt; ints) {
+    <span class="tp">Set</span>&lt;<span class="tp">Integer</span>&gt; set = <span class="kw">new</span> <span class="tp">HashSet</span>&lt;&gt;(ints);
+    ints.<span class="nm">forEach</span>(i -> <span class="nm">assertTrue</span>(set.<span class="nm">contains</span>(i)));
+}</code></pre>
+
+        <h3>Ferramentas de visualização</h3>
+        <div class="card-grid">
+          <div class="card">
+            <h4>VisuAlgo</h4>
+            <p>
+              visualgo.net — animações de algoritmos e estruturas. Excelente
+              para BST, sorting, grafos.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Algorithm Visualizer</h4>
+            <p>
+              algorithm-visualizer.org — coleção de algoritmos com código
+              interativo.
+            </p>
+          </div>
+          <div class="card">
+            <h4>CS50 Sandbox</h4>
+            <p>Execução de código com visualização de memória e stack.</p>
+          </div>
+          <div class="card">
+            <h4>LeetCode Playground</h4>
+            <p>
+              Testa soluções com casos de teste e análise de complexidade
+              integrada.
+            </p>
+          </div>
+        </div>
+
+        <h3>Plataformas de prática</h3>
+        <ul>
+          <li>
+            <strong>LeetCode</strong> — maior banco de problemas; padrão para
+            entrevistas FAANG
+          </li>
+          <li><strong>HackerRank</strong> — trilhas estruturadas por tópico</li>
+          <li>
+            <strong>NeetCode.io</strong> — curado por tópico, com soluções em
+            video
+          </li>
+          <li>
+            <strong>Codeforces</strong> — competição; excelente para algoritmos
+            avançados
+          </li>
+          <li><strong>AtCoder</strong> — qualidade muito alta dos problemas</li>
+        </ul>
+
+        <div class="callout green">
+          <p>
+            <strong>Rotina sugerida para entrevistas</strong> (1) Estude o
+            conceito. (2) Implemente do zero sem olhar. (3) Resolva 3-5
+            problemas easy. (4) Resolva 5-10 problemas medium. (5) Revise os
+            erros. Foque em padrões, não em memorizar soluções.
+          </p>
+        </div>
+
+        <hr />
+        <h3>Resumo final — tabela de referência rápida</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Problema</th>
+                <th>Estrutura / Algoritmo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Busca rápida por chave</td>
+                <td>HashMap — O(1)</td>
+              </tr>
+              <tr>
+                <td>Menor/maior elemento rápido</td>
+                <td>Heap / PriorityQueue — O(log n)</td>
+              </tr>
+              <tr>
+                <td>Busca por prefixo / autocomplete</td>
+                <td>Trie</td>
+              </tr>
+              <tr>
+                <td>Dados ordenados + range query</td>
+                <td>TreeMap / Segment Tree</td>
+              </tr>
+              <tr>
+                <td>Componentes conectados / MST</td>
+                <td>Union-Find / Kruskal</td>
+              </tr>
+              <tr>
+                <td>Menor caminho (pesos ≥ 0)</td>
+                <td>Dijkstra</td>
+              </tr>
+              <tr>
+                <td>Menor caminho (pesos negativos)</td>
+                <td>Bellman-Ford</td>
+              </tr>
+              <tr>
+                <td>Todos os pares de caminhos</td>
+                <td>Floyd-Warshall</td>
+              </tr>
+              <tr>
+                <td>Dependências / DAG ordering</td>
+                <td>Topological Sort</td>
+              </tr>
+              <tr>
+                <td>Verificar membership aproximado</td>
+                <td>Bloom Filter</td>
+              </tr>
+              <tr>
+                <td>Frequência em streaming</td>
+                <td>Count-Min Sketch</td>
+              </tr>
+              <tr>
+                <td>K maiores/menores</td>
+                <td>Heap de tamanho K</td>
+              </tr>
+              <tr>
+                <td>Dados espaciais (GIS, colisão)</td>
+                <td>K-d Tree / R-Tree</td>
+              </tr>
+              <tr>
+                <td>Dados em disco / banco</td>
+                <td>B+Tree</td>
+              </tr>
+              <tr>
+                <td>Cache de tamanho fixo</td>
+                <td>LinkedHashMap (LRU)</td>
+              </tr>
+              <tr>
+                <td>UNDO / histórico de versões</td>
+                <td>Stack / Estrutura persistente</td>
+              </tr>
+              <tr>
+                <td>Producer-Consumer multi-thread</td>
+                <td>BlockingQueue</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const sections = document.querySelectorAll("section[id]");
+      const links = document.querySelectorAll('nav a[href^="#"]');
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              links.forEach((l) => l.classList.remove("active"));
+              const link = document.querySelector(
+                `nav a[href="#${e.target.id}"]`,
+              );
+              if (link) link.classList.add("active");
+            }
+          });
+        },
+        { rootMargin: "-20% 0px -70% 0px" },
+      );
+      sections.forEach((s) => obs.observe(s));
+    </script>
+  </body>
+</html>
